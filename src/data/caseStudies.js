@@ -412,6 +412,108 @@ const caseStudies = {
   },
 
   /* ------------------------------------------------------------------ */
+  'rag-indonesian-wikipedia': {
+    tagline:
+      'Question answering over Indonesian Wikipedia, where hybrid retrieval has to beat a random baseline and both of its parts.',
+    role: 'AI engineer',
+    context: [
+      'A retrieval-augmented generation system over 50 Indonesian-language Wikipedia articles about artificial intelligence. It was built to be understood, not just used: every stage runs on its own, and every design decision is explained in the comments of its module.',
+      'It also runs with no keys at all. With BM25 only, the whole pipeline works end to end in seconds; a free Jina key turns on semantic search, and a Groq or Claude key turns on written answers.',
+    ],
+    challenge:
+      'Answer questions from a fixed Indonesian corpus, prove the retrieval choice with numbers rather than theory, and never pass on a citation the model made up.',
+    approach: [
+      {
+        title: 'Embed questions and passages differently',
+        body: 'Chunks are embedded with Jina v5’s passage task and questions with its query task, because a question rarely looks like the paragraph that answers it. Late chunking sends a whole document in one request, so a chunk that says “this model” keeps its referent.',
+      },
+      {
+        title: 'Fuse by rank, not by score',
+        body: 'Cosine scores sit between 0 and 1 while BM25 scores have no upper bound, so adding them would let BM25 win every time. Reciprocal Rank Fusion uses only the ranks, which gives both retrievers an equal vote.',
+      },
+      {
+        title: 'Keep the index in NumPy',
+        body: 'At 474 chunks a 474×1024 matrix product takes microseconds. An approximate index such as HNSW would add nothing at this scale except hiding the mechanism.',
+      },
+      {
+        title: 'Verify citations, never trust them',
+        body: 'On the Claude path each chunk goes in as a document block with citations enabled, so the API returns the exact text behind each sentence. Groq has no native citations, so its [n] markers are checked in code against the documents actually sent, and out-of-range numbers are reported as fabricated.',
+      },
+      {
+        title: 'Measure against a baseline',
+        body: 'Fifteen questions with their answer documents labeled, scored for dense, BM25, hybrid and a random baseline on hit@1, hit@3, hit@5 and MRR.',
+      },
+    ],
+    results: [
+      { value: '100%', label: 'hit@1, hybrid', note: 'Dense and BM25 each reach 93% on the same 15 questions' },
+      { value: '1.000', label: 'MRR, hybrid', note: 'Dense 0.967, BM25 0.956, random baseline 0.033' },
+      { value: '474', label: 'chunks indexed', note: 'From 50 Indonesian Wikipedia articles' },
+      { value: '67', label: 'tests', note: 'Chunking, three search modes, RRF, citation checks, the UI. None call an API' },
+    ],
+    lessons: [
+      'Hybrid won for the reason it should: dense and BM25 each missed different questions, and fusion closed both gaps. That is the case for fusing rather than picking one.',
+      'An MRR of 1.000 means this eval set is saturated and can no longer tell the next improvement apart. Several questions also share words with their article titles, which favours BM25, so the set needs harder, paraphrased questions to stay useful.',
+    ],
+    stack: [
+      { group: 'Retrieval', items: ['Jina v5 embeddings', 'BM25', 'Reciprocal Rank Fusion', 'NumPy'] },
+      { group: 'Generation', items: ['Claude API citations', 'Groq API'] },
+      { group: 'App', items: ['Python', 'Streamlit', 'pytest'] },
+    ],
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/yogaibhh/Learn-RAG', kind: 'github' },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  'cloudflare-image-gen-mcp': {
+    tagline:
+      'A free default provider for an image-generation MCP server, so Claude Code can make UI assets without a per-image bill.',
+    role: 'AI engineer',
+    context: [
+      'The goal was to generate UI assets, such as hero images, illustrations, empty states and textures, straight from Claude Code, without paying per image and without the generic AI look.',
+      'guinacio/claude-image-gen already shipped a skill, a CLI and an MCP server in one MIT-licensed plugin, but its only providers, Gemini and OpenAI, have no free API tier. Of the options checked in October 2026, Cloudflare Workers AI was the only realistic free API.',
+    ],
+    challenge:
+      'Add a free provider to an existing MCP server without breaking its Gemini and OpenAI paths, and make the images it produces look designed rather than generated.',
+    approach: [
+      {
+        title: 'Check the free tiers before writing code',
+        body: 'Gemini, OpenAI, Cloudflare, Pollinations and local models were compared on what their free tier really allows, and four existing Cloudflare MCP servers were evaluated. Each fell short on licence, on saving files to disk, or on needing a self-deployed Worker, so extending the existing plugin was less work and kept its skill, CLI, file saving and tests.',
+      },
+      {
+        title: 'Route by model name',
+        body: 'Any @cf/* model name goes to the new Cloudflare client, and FLUX.2 klein 4B becomes the default. The klein models take up to four reference images, scaled down automatically to fit the API’s limit.',
+      },
+      {
+        title: 'Rewrite the skill around art direction',
+        body: 'The image-generation skill now starts from the project’s design tokens, bans the usual visual clichés, keeps text out of images and keeps a set of assets consistent.',
+      },
+      {
+        title: 'Test against the live API and write down what broke',
+        body: 'Hero images, a texture, an empty state and an onboarding illustration were generated against the real API, with timings and failures recorded in the research notes.',
+      },
+    ],
+    results: [
+      { value: '~95', label: 'free images a day', note: 'FLUX.2 klein 4B on the free allocation, estimated from per-tile pricing' },
+      { value: '5', label: 'Cloudflare models wired in', note: 'FLUX.2 klein 4B and 9B, FLUX.1 schnell, Lucid Origin, Phoenix 1.0' },
+      { value: '<30%', label: 'of a day’s free quota', note: 'Used by about ten live test images' },
+      { value: '4', label: 'existing servers evaluated', note: 'None fit: licence, file saving or a self-hosted Worker' },
+    ],
+    lessons: [
+      'Reference images on the klein models carry composition, not just style: asking for a close-up “in the style of” a hero image returned nearly the same room. For a different framing, a written style block works better than a reference.',
+      'FLUX has no negative prompt, so “no text” tends to add text. Describing what is actually in the frame, with real materials, light direction and the project’s hex palette, is what removes the slop.',
+    ],
+    stack: [
+      { group: 'Server', items: ['TypeScript', 'Node.js', 'Model Context Protocol'] },
+      { group: 'Models', items: ['Cloudflare Workers AI', 'FLUX.2 klein'] },
+      { group: 'Claude Code', items: ['Agent Skills', 'Plugin marketplace'] },
+    ],
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/yogaibhh/claude-mcp-cloudflare-image-gen-free-model', kind: 'github' },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
   'telco-churn-prediction': {
     tagline:
       'Ranking 7,043 subscribers by churn risk, and finding out a regularised linear model beats both ensembles.',
