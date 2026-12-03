@@ -82,8 +82,8 @@ describe('evidence', () => {
      studies precisely as things that were not used ("without hiding behind
      Airflow", "rather than native Slicers and PivotTables"). */
   it.each([
-    'orchestration', 'aws', 'azure', 'docker', 'kubernetes', 'tableau', 'spark', 'databricks', 'dbt', 'langchain', 'rag',
-    'vector-search', 'fine-tuning', 'deep-learning', 'computer-vision', 'nlp', 'tensorflow', 'excel-advanced', 'java', 'streaming',
+    'orchestration', 'aws', 'azure', 'docker', 'kubernetes', 'tableau', 'spark', 'databricks', 'dbt', 'langchain',
+    'fine-tuning', 'deep-learning', 'computer-vision', 'nlp', 'tensorflow', 'excel-advanced', 'java', 'streaming',
     'ci-cd', 'causal-inference', 'web-analytics', 'bigquery', 'snowflake',
   ])('claims no direct evidence for %s', (id) => {
     expect(evidenceFor(id)).toEqual([])

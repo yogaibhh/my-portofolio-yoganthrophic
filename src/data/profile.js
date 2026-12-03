@@ -209,6 +209,30 @@ export const projects = [
     link: 'https://github.com/yogaibhh/claude-build-dashboard-skill',
   },
   {
+    slug: 'rag-indonesian-wikipedia',
+    title: 'RAG over Indonesian Wikipedia',
+    blurb: 'Hybrid dense + BM25 question answering, with every citation checked rather than trusted.',
+    description:
+      'Retrieval-augmented generation over 50 Indonesian Wikipedia articles on AI. Jina v5 embeddings and BM25 are fused with Reciprocal Rank Fusion, answers come from Claude with native citations or from Groq with citation markers verified in code, and a labeled eval with a random baseline shows hybrid beating either retriever alone. 67 tests, none of which call an API.',
+    tags: ['RAG', 'Python', 'NumPy', 'BM25', 'Embeddings'],
+    category: 'AI & LLM',
+    metric: { value: '50', label: 'articles indexed' },
+    icon: 'book',
+    link: 'https://github.com/yogaibhh/Learn-RAG',
+  },
+  {
+    slug: 'cloudflare-image-gen-mcp',
+    title: 'Free Image Generation for Claude Code',
+    blurb: 'A free Cloudflare Workers AI provider added to an open-source image-generation MCP server.',
+    description:
+      'Fork of the MIT-licensed claude-image-gen plugin that adds Cloudflare Workers AI (FLUX.2 klein and four other models) as the default provider, so Claude Code can generate UI assets without paying per image. Adds reference images on the klein models, rewrites the image skill around art direction, and documents free-tier pricing, model limits and live test results.',
+    tags: ['MCP', 'TypeScript', 'Cloudflare Workers AI', 'Agent Skills', 'Image Generation'],
+    category: 'AI & LLM',
+    metric: { value: '~95', label: 'free images a day' },
+    icon: 'layers',
+    link: 'https://github.com/yogaibhh/claude-mcp-cloudflare-image-gen-free-model',
+  },
+  {
     slug: 'telco-churn-prediction',
     title: 'Telco Customer Churn Prediction',
     blurb: 'Three-model churn comparison on 7,043 subscribers, 0.84 ROC-AUC.',
