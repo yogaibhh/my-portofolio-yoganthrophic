@@ -49,7 +49,7 @@ export const socials = [
 
 /* `id` lets the recruiter briefs pick a stat without depending on order. */
 export const stats = [
-  { id: 'years', value: 3, suffix: '+', label: 'Years of experience', hint: 'Data analyst, data scientist, AI native engineer' },
+  { id: 'years', value: 2, suffix: '', label: 'Years of experience', hint: 'Five roles since 2023, from data analyst to AI native engineer' },
   { id: 'reporting', value: 40, suffix: '%', label: 'Faster reporting', hint: 'Automated meteorological data workflows' },
   { id: 'llm-providers', value: 4, suffix: '', label: 'LLM providers integrated', hint: 'OpenAI · Groq · OpenRouter · Deepgram' },
   { id: 'dashboards', value: 9, suffix: '', label: 'Live dashboards shipped', hint: 'Interactive demos you can open on this site' },

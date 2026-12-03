@@ -81,7 +81,7 @@ export default function Experience() {
         <SectionHeading
           eyebrow="Career"
           title="Where I've been building"
-          lede="Three years moving up the stack: dashboards, then models, now the full-stack AI tooling that ties both together."
+          lede="Since 2023, moving up the stack: dashboards, then models, now the full-stack AI tooling that ties both together."
         />
 
         <div className="relative">
