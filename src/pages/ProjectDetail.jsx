@@ -280,7 +280,9 @@ export default function ProjectDetail() {
               </section>
             )}
 
-            {/* Lessons */}
+            {/* Lessons. Optional: the office studies state what was built and
+                nothing more, so they carry none. */}
+            {study.lessons?.length > 0 && (
             <section className="mb-16" aria-label="What I took from it">
               <h2 className="mb-6 text-2xl">What I took from it</h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -292,6 +294,7 @@ export default function ProjectDetail() {
                 ))}
               </div>
             </section>
+            )}
           </>
         )}
 
