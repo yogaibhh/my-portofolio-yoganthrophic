@@ -79,15 +79,19 @@ describe('selected work', () => {
 
   /* Client work: nothing that links out, and every study marked private.
      Production figures and client names cannot be caught by a regex in
-     general, so this guards the parts that can. */
+     general, so this guards the parts that can. Hermes is exempt: its study
+     credits and links the open-source framework it deploys. */
   it('keeps client work private', () => {
-    const own = workProjects.filter((w) => !projects.some((p) => p.slug === w.slug))
+    const own = workProjects.filter((w) => w.slug !== 'hermes-agent')
+    expect(own.length).toBeGreaterThan(0)
     own.forEach((w) => {
+      const project = projects.find((p) => p.slug === w.slug)
       const study = caseStudies[w.slug]
+      expect(project?.link, `${w.slug} project links out`).toBeFalsy()
       expect(w.link, `${w.slug} links out`).toBeFalsy()
       expect(study.privateWork, `${w.slug} is not marked private`).toBe(true)
       expect(study.links ?? [], `${w.slug} study links out`).toHaveLength(0)
-      const text = JSON.stringify([w, study])
+      const text = JSON.stringify([w, project, study])
       expect(text, `${w.slug} mentions a URL or domain`).not.toMatch(/https?:\/\/|www\.|\.go\.id|\.com\b|\.id\b/i)
     })
   })
