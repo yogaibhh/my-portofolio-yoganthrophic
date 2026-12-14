@@ -64,7 +64,8 @@ describe('case studies', () => {
       expect(study.context.length, `${slug} context`).toBeGreaterThan(0)
       expect(study.approach.length, `${slug} approach`).toBeGreaterThan(1)
       expect(study.results.length, `${slug} results`).toBeGreaterThan(2)
-      expect(study.lessons.length, `${slug} lessons`).toBeGreaterThan(0)
+      /* Lessons are optional: the office studies state what was built and no more. */
+      expect(Array.isArray(study.lessons), `${slug} lessons`).toBe(true)
       expect(study.stack.length, `${slug} stack`).toBeGreaterThan(0)
 
       study.approach.forEach((step) => {

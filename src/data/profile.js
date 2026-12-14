@@ -64,12 +64,12 @@ export const experiences = [
     current: true,
     stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Keycloak', 'LLM APIs'],
     bullets: [
-      'Built core modules of ADUMAS, a public-complaint intelligence platform for a provincial government: verification-to-disposition routing, agency performance dashboards, automated reports, RBAC on Keycloak SSO and Telegram production alerting. 13,700+ complaints since July 2026, used by 46 of 47 agencies, 96% of WhatsApp and QR complaints dispositioned at a 9-hour median',
-      'Built SAHARA, a legal-drafting assistant for a government legal bureau, with AI review on versioned master prompts and 16- and 18-step drafting workflows for decrees and governor regulations',
+      'Built modules of ADUMAS, a public-complaint platform for a provincial government: the verification-to-disposition flow to regional agencies (OPD), the OPD performance dashboard, automated reports, RBAC on Keycloak SSO, and production alerting through a Telegram bot',
+      'Built SAHARA for a government legal bureau: AI review on versioned master prompts, a 16-step decree (SK) workflow and an 18-step governor regulation (Pergub) workflow, a home screen per role, and an internal log application',
       'Wrote adumas-mcp, a 14-tool MCP server that gives an internal AI assistant the complaint data and generates choropleth, donut and trend infographics from it',
-      'Migrated a legacy ERP dashboard system into GCO Template, a multi-tenant government dashboard with Mapbox maps and an embedded AI assistant, deployed for four regency and city governments, two live',
-      'Onboarded 7+ government applications onto a shared Keycloak / OIDC SSO, standardising login pages, roles and entitlements',
-      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data; its 10-minute auto-disposition cron processed 80 complaints in its first two weeks',
+      'Migrated a legacy ERP dashboard system into GCO Template, a multi-tenant government dashboard with Mapbox maps, ECharts panels and an embedded AI assistant, deployed for several regional governments',
+      'Onboarded many government applications onto a shared Keycloak / OIDC SSO, standardising login pages, roles and entitlements',
+      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data, running ADUMAS complaint auto-disposition as a cron job every 10 minutes',
       'Researching additional applied-AI capabilities: multi-format data cleaning (documents, spreadsheets, video, audio, satellite imagery), handwritten-document extraction from scanned PDFs, and Google Earth Engine code generation',
     ],
   },
@@ -125,17 +125,17 @@ export const projectCategories = ['All', 'AI & LLM', 'Full-stack', 'Machine Lear
 
 export const projects = [
   /* Office work at PT Ebdesk Teknologi. Clients are described, never named,
-     and nothing here links to an internal URL or a client domain. The
-     production figures were cleared for publication. */
+     nothing here links to an internal URL or a client domain, and no
+     production figures are published. */
   {
     slug: 'adumas',
     title: 'ADUMAS',
-    blurb: 'Public-complaint intelligence for a provincial government, in production across 46 agencies.',
+    blurb: 'A public-complaint platform for a provincial government, from verification to disposition to the responsible agency.',
     description:
-      'Complaint intelligence platform for a provincial government. I built the verification-to-disposition flow that routes each complaint to the responsible agency, agency performance dashboards, automated reports, role-based access on Keycloak SSO, and production alerting through a Telegram bot. 13,700+ complaints handled since July 2026.',
+      'Public-complaint platform for a provincial government. I built the verification-to-disposition flow to the responsible regional agency (OPD), the OPD performance dashboard, automated reports, role-based access on Keycloak SSO, and production alerting through a Telegram bot.',
     tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Kafka', 'Keycloak', 'Agno'],
     category: 'Full-stack',
-    metric: { value: '13,700+', label: 'complaints handled' },
+    metric: { value: 'Production', label: 'status' },
     featured: true,
     icon: 'target',
     link: '',
@@ -143,9 +143,9 @@ export const projects = [
   {
     slug: 'sahara',
     title: 'SAHARA',
-    blurb: 'A drafting assistant for a government legal bureau, with AI review on versioned prompts.',
+    blurb: 'A legal-drafting application for a government legal bureau, with AI review on versioned master prompts.',
     description:
-      'Legal-drafting assistant for a government legal bureau. AI review runs on versioned master prompts, decrees follow a 16-step workflow and governor regulations an 18-step one, every role lands on its own home screen, and an internal log application sits alongside it.',
+      'Legal-drafting application for a government legal bureau: AI review on versioned master prompts, a 16-step decree (SK) workflow and an 18-step governor regulation (Pergub) workflow, a home screen per role, and an internal log application.',
     tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Agno', 'Keycloak'],
     category: 'AI & LLM',
     metric: { value: '16 + 18', label: 'step drafting flows' },
@@ -156,37 +156,36 @@ export const projects = [
   {
     slug: 'adumas-mcp',
     title: 'adumas-mcp',
-    blurb: 'An MCP server that gives an internal AI assistant the complaint data, and draws the infographics.',
+    blurb: 'An MCP server that gives an internal AI assistant ADUMAS complaint data and generates infographics.',
     description:
-      'Model Context Protocol server with 14 tools that lets an internal AI assistant query ADUMAS complaint data and turn the answer into an infographic: choropleth maps, donut charts and trend lines, generated from a question rather than built by hand.',
+      'Model Context Protocol server with 14 tools that lets an internal AI assistant query ADUMAS complaint data, and generates choropleth maps, donut charts and trend charts from it.',
     tags: ['MCP', 'Python', 'AI Agent', 'Data Visualization', 'Geospatial'],
     category: 'AI & LLM',
     metric: { value: '14', label: 'MCP tools' },
-    featured: true,
     icon: 'terminal',
     link: '',
   },
   {
     slug: 'gco-template',
     title: 'GCO Template',
-    blurb: 'A multi-tenant government dashboard template, migrated off a legacy ERP and live in two regencies.',
+    blurb: 'A multi-tenant dashboard template for regional governments, migrated from a legacy ERP dashboard system.',
     description:
-      'Multi-tenant dashboard template for local governments, migrated from a legacy ERP dashboard system. Mapbox maps, ECharts panels and an embedded AI assistant ship in the template itself, so a new tenant is configuration rather than a fork. Deployed for four regency and city governments, two of them live.',
+      'Multi-tenant dashboard template, migrated from a legacy ERP dashboard system, with Mapbox maps, ECharts panels and an embedded AI assistant. Deployed for several regional governments.',
     tags: ['React', 'TypeScript', 'FastAPI', 'Mapbox', 'ECharts', 'Multi-tenant'],
     category: 'Full-stack',
-    metric: { value: '4', label: 'governments deployed' },
+    metric: { value: 'Multi-tenant', label: 'template' },
     icon: 'globe',
     link: '',
   },
   {
     slug: 'sso-onboarding',
     title: 'Government SSO Onboarding',
-    blurb: 'Seven-plus government applications moved onto one shared Keycloak / OIDC sign-on.',
+    blurb: 'Many government applications moved onto one shared Keycloak / OIDC sign-on.',
     description:
-      'Onboarded 7+ government applications onto a shared Keycloak SSO over OIDC, and standardised what used to differ per app: the login page, the role names, and the entitlements that decide who may open which application.',
+      'Onboarded many government applications onto a shared Keycloak SSO over OIDC, and standardised the login page, the role names and the entitlements across them.',
     tags: ['Keycloak', 'OIDC', 'SSO', 'RBAC', 'Identity'],
     category: 'Full-stack',
-    metric: { value: '7+', label: 'apps on one SSO' },
+    metric: { value: 'Keycloak', label: 'shared SSO' },
     icon: 'shield',
     link: '',
   },
@@ -199,6 +198,7 @@ export const projects = [
     tags: ['Hermes Agent', 'MCP', 'Self-hosted', 'Agent Skills', 'LLM Ops'],
     category: 'AI & LLM',
     metric: { value: 'Self-hosted', label: 'agent runtime' },
+    featured: true,
     icon: 'spark',
     link: '',
   },
