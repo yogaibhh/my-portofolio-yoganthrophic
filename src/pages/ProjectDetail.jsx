@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import Reveal from '../components/Reveal'
 import useDocumentHead from '../hooks/useDocumentHead'
-import { projects } from '../data/profile'
+import { projects, workProjects } from '../data/profile'
 import { getCaseStudy } from '../data/caseStudies'
 
 function NotFoundState() {
@@ -23,8 +23,15 @@ function NotFoundState() {
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const index = projects.findIndex((p) => p.slug === slug)
-  const project = projects[index]
+  /* A slug in the open-source list keeps that list as its neighbours, even
+     when a "Selected work" card also points at it (Hermes). */
+  const inProjects = projects.some((p) => p.slug === slug)
+  const list = inProjects ? projects : workProjects
+  const section = inProjects
+    ? { id: 'projects', label: 'Projects' }
+    : { id: 'work', label: 'Selected work' }
+  const index = list.findIndex((p) => p.slug === slug)
+  const project = list[index]
   const study = project ? getCaseStudy(slug) : null
 
   useDocumentHead(
@@ -39,8 +46,8 @@ export default function ProjectDetail() {
 
   if (!project) return <NotFoundState />
 
-  const prev = projects[(index - 1 + projects.length) % projects.length]
-  const next = projects[(index + 1) % projects.length]
+  const prev = list[(index - 1 + list.length) % list.length]
+  const next = list[(index + 1) % list.length]
 
   return (
     <article className="relative isolate overflow-hidden pt-[68px]">
@@ -53,8 +60,8 @@ export default function ProjectDetail() {
             Portfolio
           </Link>
           <span aria-hidden="true">/</span>
-          <Link to="/#projects" className="no-underline transition-colors hover:text-primary">
-            Projects
+          <Link to={`/#${section.id}`} className="no-underline transition-colors hover:text-primary">
+            {section.label}
           </Link>
           <span aria-hidden="true">/</span>
           <span className="text-body">{project.title}</span>

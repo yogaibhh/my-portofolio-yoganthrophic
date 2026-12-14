@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import taxonomy, { taxonomyById } from '../data/skillTaxonomy'
 import sampleJobs from '../data/sampleJobs'
-import { skillGroups, projects } from '../data/profile'
+import { skillGroups, allProjects as projects } from '../data/profile'
 import dashboards from '../data/dashboards'
 import { findMentions } from './terms'
 import { evidenceFor, evidenceIndex, resolveRef } from './evidence'

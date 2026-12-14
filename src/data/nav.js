@@ -4,6 +4,7 @@ export const sections = [
   { id: 'about', label: 'About', icon: 'spark' },
   { id: 'recruiters', label: 'For recruiters', icon: 'target' },
   { id: 'experience', label: 'Experience', icon: 'briefcase' },
+  { id: 'work', label: 'Work', icon: 'briefcase' },
   { id: 'projects', label: 'Projects', icon: 'layers' },
   { id: 'dashboards', label: 'Dashboards', icon: 'chart' },
   { id: 'skills', label: 'Skills', icon: 'code' },
@@ -14,7 +15,7 @@ export const sections = [
 
 /* Links shown in the desktop bar — the rest stay reachable via ⌘K and mobile menu */
 export const primaryNav = sections.filter((s) =>
-  ['about', 'experience', 'projects', 'dashboards', 'skills'].includes(s.id)
+  ['about', 'experience', 'work', 'projects', 'dashboards', 'skills'].includes(s.id)
 )
 
 export function scrollToId(id) {

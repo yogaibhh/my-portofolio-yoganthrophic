@@ -1,5 +1,5 @@
 import { taxonomyById } from '../data/skillTaxonomy'
-import { profile, projects } from '../data/profile'
+import { profile, allProjects as projects } from '../data/profile'
 import { boundedPattern, findMentions, normalize, termSource } from './terms'
 import { evidenceFor } from './evidence'
 

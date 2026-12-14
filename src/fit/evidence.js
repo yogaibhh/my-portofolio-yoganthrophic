@@ -1,5 +1,5 @@
 import taxonomy from '../data/skillTaxonomy'
-import { projects, experiences, certifications, education } from '../data/profile'
+import { allProjects as projects, experiences, certifications, education } from '../data/profile'
 import caseStudies from '../data/caseStudies'
 import dashboards from '../data/dashboards'
 import { findMentions } from './terms'

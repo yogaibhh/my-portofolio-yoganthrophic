@@ -64,12 +64,12 @@ export const experiences = [
     current: true,
     stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Keycloak', 'LLM APIs'],
     bullets: [
-      'Built modules of ADUMAS, a public-complaint platform for a provincial government: the verification-to-disposition flow to regional agencies (OPD), the OPD performance dashboard, automated reports, RBAC on Keycloak SSO, and production alerting through a Telegram bot',
-      'Built SAHARA for a government legal bureau: AI review on versioned master prompts, a 16-step decree (SK) workflow and an 18-step governor regulation (Pergub) workflow, a home screen per role, and an internal log application',
+      'Built core modules of ADUMAS, a public-complaint intelligence platform for a provincial government: verification-to-disposition routing, agency performance dashboards, automated reports, RBAC on Keycloak SSO and Telegram production alerting',
+      'Built SAHARA, a legal-drafting assistant for a government legal bureau, with AI review on versioned master prompts and 16- and 18-step drafting workflows for decrees and governor regulations',
       'Wrote adumas-mcp, a 14-tool MCP server that gives an internal AI assistant the complaint data and generates choropleth, donut and trend infographics from it',
-      'Migrated a legacy ERP dashboard system into GCO Template, a multi-tenant government dashboard with Mapbox maps, ECharts panels and an embedded AI assistant, deployed for several regional governments',
-      'Onboarded many government applications onto a shared Keycloak / OIDC SSO, standardising login pages, roles and entitlements',
-      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data, running ADUMAS complaint auto-disposition as a cron job every 10 minutes',
+      'Migrated a legacy ERP dashboard system into GCO Template, a multi-tenant government dashboard with Mapbox maps and an embedded AI assistant, used by several regency governments',
+      'Onboarded government applications onto a shared Keycloak / OIDC SSO, standardising login pages, roles and entitlements',
+      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data; a cron job on it auto-dispositions incoming complaints every 10 minutes',
       'Researching additional applied-AI capabilities: multi-format data cleaning (documents, spreadsheets, video, audio, satellite imagery), handwritten-document extraction from scanned PDFs, and Google Earth Engine code generation',
     ],
   },
@@ -121,74 +121,9 @@ export const experiences = [
   },
 ]
 
-export const projectCategories = ['All', 'AI & LLM', 'Full-stack', 'Machine Learning', 'Data Analysis', 'Data Engineering']
+export const projectCategories = ['All', 'AI & LLM', 'Machine Learning', 'Data Analysis', 'Data Engineering']
 
 export const projects = [
-  /* Office work at PT Ebdesk Teknologi. Clients are described, never named,
-     nothing here links to an internal URL or a client domain, and no
-     production figures are published. */
-  {
-    slug: 'adumas',
-    title: 'ADUMAS',
-    blurb: 'A public-complaint platform for a provincial government, from verification to disposition to the responsible agency.',
-    description:
-      'Public-complaint platform for a provincial government. I built the verification-to-disposition flow to the responsible regional agency (OPD), the OPD performance dashboard, automated reports, role-based access on Keycloak SSO, and production alerting through a Telegram bot.',
-    tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Kafka', 'Keycloak', 'Agno'],
-    category: 'Full-stack',
-    metric: { value: 'Production', label: 'status' },
-    featured: true,
-    icon: 'target',
-    link: '',
-  },
-  {
-    slug: 'sahara',
-    title: 'SAHARA',
-    blurb: 'A legal-drafting application for a government legal bureau, with AI review on versioned master prompts.',
-    description:
-      'Legal-drafting application for a government legal bureau: AI review on versioned master prompts, a 16-step decree (SK) workflow and an 18-step governor regulation (Pergub) workflow, a home screen per role, and an internal log application.',
-    tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Agno', 'Keycloak'],
-    category: 'AI & LLM',
-    metric: { value: '16 + 18', label: 'step drafting flows' },
-    featured: true,
-    icon: 'file',
-    link: '',
-  },
-  {
-    slug: 'adumas-mcp',
-    title: 'adumas-mcp',
-    blurb: 'An MCP server that gives an internal AI assistant ADUMAS complaint data and generates infographics.',
-    description:
-      'Model Context Protocol server with 14 tools that lets an internal AI assistant query ADUMAS complaint data, and generates choropleth maps, donut charts and trend charts from it.',
-    tags: ['MCP', 'Python', 'AI Agent', 'Data Visualization', 'Geospatial'],
-    category: 'AI & LLM',
-    metric: { value: '14', label: 'MCP tools' },
-    icon: 'terminal',
-    link: '',
-  },
-  {
-    slug: 'gco-template',
-    title: 'GCO Template',
-    blurb: 'A multi-tenant dashboard template for regional governments, migrated from a legacy ERP dashboard system.',
-    description:
-      'Multi-tenant dashboard template, migrated from a legacy ERP dashboard system, with Mapbox maps, ECharts panels and an embedded AI assistant. Deployed for several regional governments.',
-    tags: ['React', 'TypeScript', 'FastAPI', 'Mapbox', 'ECharts', 'Multi-tenant'],
-    category: 'Full-stack',
-    metric: { value: 'Multi-tenant', label: 'template' },
-    icon: 'globe',
-    link: '',
-  },
-  {
-    slug: 'sso-onboarding',
-    title: 'Government SSO Onboarding',
-    blurb: 'Many government applications moved onto one shared Keycloak / OIDC sign-on.',
-    description:
-      'Onboarded many government applications onto a shared Keycloak SSO over OIDC, and standardised the login page, the role names and the entitlements across them.',
-    tags: ['Keycloak', 'OIDC', 'SSO', 'RBAC', 'Identity'],
-    category: 'Full-stack',
-    metric: { value: 'Keycloak', label: 'shared SSO' },
-    icon: 'shield',
-    link: '',
-  },
   {
     slug: 'hermes-agent',
     title: 'Hermes Agent Deployment',
@@ -211,6 +146,7 @@ export const projects = [
     tags: ['Flutter', 'PyTorch', 'TensorFlow Lite', 'Edge AI', 'Geospatial'],
     category: 'Machine Learning',
     metric: { value: '100%', label: 'offline inference' },
+    featured: true,
     icon: 'cloud',
     link: '',
   },
@@ -223,6 +159,7 @@ export const projects = [
     tags: ['MCP', 'PostgreSQL', 'AI Agent', 'Python'],
     category: 'AI & LLM',
     metric: { value: '13/13', label: 'sandbox checks' },
+    featured: true,
     icon: 'terminal',
     link: 'https://github.com/yogaibhh/mcp-sqlite-analyst',
   },
@@ -358,6 +295,103 @@ export const projects = [
     icon: 'grid',
     link: 'https://github.com/yogaibhh/fmcg-dashboard-excel-testing',
   },
+]
+
+/* Client work from the AI Native role, shown in the "Selected work" section.
+   Same shape as `projects` so the case-study page renders either list.
+   `category` here is the card's label, not a filter-bar category.
+
+   House rules for this list and its case studies, because the work belongs
+   to clients: no production figures of any kind (volumes, users, agency
+   counts, timings, run counts), no client or agency names (say "a provincial
+   government" / "regency governments"), no screenshots or real data, and no
+   links to internal URLs or client domains. Product names are fine.
+
+   An entry whose slug already exists in `projects` (Hermes) is a pointer: its
+   card opens the existing case study instead of a new one. */
+export const workContext = {
+  company: 'PT Ebdesk Teknologi',
+  role: 'AI Native Engineer',
+  period: 'Jun 2026 to present',
+}
+
+export const workProjects = [
+  {
+    slug: 'adumas',
+    title: 'ADUMAS',
+    category: 'Platform',
+    blurb:
+      'Gets a public complaint from the moment it is filed to the regional agency that has to act on it, and shows who is keeping up.',
+    description:
+      'A public-complaint intelligence platform for a provincial government. I built the verification-to-disposition flow that routes each complaint to the responsible regional agency (OPD), the agency performance dashboard, automated reports, role-based access on Keycloak SSO, and production alerting through a Telegram bot.',
+    tags: ['React/TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase', 'Kafka', 'Keycloak', 'Agno'],
+    icon: 'layers',
+    link: '',
+  },
+  {
+    slug: 'sahara',
+    title: 'SAHARA',
+    category: 'Legal AI',
+    blurb:
+      'Helps a government legal bureau draft decrees and regulations through a guided, reviewable process instead of a blank document.',
+    description:
+      'A legal-drafting assistant for a government legal bureau: AI review driven by versioned master prompts, a 16-step flow for decrees (SK) and an 18-step flow for governor regulations (Pergub), a home screen shaped to each role, and an internal logging app.',
+    tags: ['React/TypeScript', 'FastAPI', 'PostgreSQL', 'Agno', 'Keycloak'],
+    icon: 'book',
+    link: '',
+  },
+  {
+    slug: 'adumas-mcp',
+    title: 'adumas-mcp',
+    category: 'MCP',
+    blurb:
+      'Lets the internal AI assistant answer questions about complaint data and hand back a finished infographic, not a table to chart by hand.',
+    description:
+      'An MCP server with 14 tools that gives the internal AI assistant access to complaint data and lets it produce infographics: choropleth maps, donut charts and trend lines.',
+    tags: ['Python', 'MCP'],
+    icon: 'terminal',
+    link: '',
+  },
+  {
+    slug: 'gco-template',
+    title: 'GCO Template',
+    category: 'Dashboard',
+    blurb:
+      'Replaces a one-off legacy ERP dashboard with a single multi-tenant template that each regency government gets its own instance of.',
+    description:
+      'A multi-tenant government dashboard template migrated from a legacy ERP dashboard, with Mapbox maps and an embedded AI assistant, now used by several regency governments.',
+    tags: ['React/TypeScript', 'FastAPI', 'Mapbox', 'ECharts'],
+    icon: 'grid',
+    link: '',
+  },
+  {
+    slug: 'hermes-agent',
+    title: 'Hermes',
+    category: 'Agent Ops',
+    blurb:
+      'Takes routine triage off people’s desks: a self-hosted agent runs a cron job every 10 minutes that dispositions incoming complaints automatically.',
+    tags: ['Hermes Agent', 'MCP', 'Cron', 'Self-hosted'],
+    icon: 'spark',
+  },
+  {
+    slug: 'sso-onboarding',
+    title: 'SSO Onboarding',
+    category: 'Platform',
+    blurb:
+      'Moves many separate government apps onto one shared sign-in, so login pages, roles and entitlements stop being reinvented per app.',
+    description:
+      'Onboarding many government applications onto a shared Keycloak/OIDC single sign-on, standardising the login page, the role model and entitlements across them.',
+    tags: ['Keycloak', 'OpenID Connect', 'RBAC', 'SSO'],
+    icon: 'shield',
+    link: '',
+  },
+]
+
+/* Every project with a page of its own, each once: the open-source and
+   personal list first, then client work that is not already in it. */
+export const allProjects = [
+  ...projects,
+  ...workProjects.filter((w) => !projects.some((p) => p.slug === w.slug)),
 ]
 
 export const skillGroups = [

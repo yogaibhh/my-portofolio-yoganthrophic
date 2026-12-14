@@ -9,235 +9,6 @@
 
 const caseStudies = {
   /* ------------------------------------------------------------------ */
-  /* Office work at PT Ebdesk Teknologi. Clients are described ("a
-     provincial government", "regional governments") and never named. No
-     screenshots, no real records, no links to internal URLs or client
-     domains, and no production figures: the narrative states what was built
-     and nothing more, so these studies carry no lessons section and their
-     tiles state features or status, never production figures. */
-  adumas: {
-    tagline:
-      'A public-complaint platform for a provincial government, carrying each complaint from verification to disposition to the regional agency (OPD) responsible for it.',
-    role: 'AI Native Engineer, full-stack',
-    context: [
-      'ADUMAS is a public-complaint platform for a provincial government. A complaint is verified, then dispositioned to the regional agency (OPD) responsible for it.',
-      'I built five parts of it: the verification-to-disposition flow, the OPD performance dashboard, automated reports, role-based access control on Keycloak SSO, and production alerting through a Telegram bot.',
-    ],
-    challenge:
-      'Carry a complaint from verification to the responsible OPD, show how each OPD is performing, produce reports automatically, control access by role, and alert the team when something fails in production.',
-    approach: [
-      {
-        title: 'Verification to disposition',
-        body: 'A complaint is verified first, then dispositioned to the OPD responsible for it.',
-      },
-      {
-        title: 'OPD performance dashboard',
-        body: 'A dashboard shows performance for each OPD.',
-      },
-      {
-        title: 'Automated reports',
-        body: 'Reports are generated automatically by the platform.',
-      },
-      {
-        title: 'RBAC on Keycloak SSO',
-        body: 'Access is role-based, and accounts sign in through Keycloak SSO.',
-      },
-      {
-        title: 'Production alerting',
-        body: 'Production alerts are sent through a Telegram bot.',
-      },
-    ],
-    resultsTitle: 'At a glance',
-    results: [
-      { value: 'Production', label: 'status', note: 'In use by a provincial government' },
-      { value: 'Keycloak', label: 'SSO with RBAC', note: 'Access decided by role' },
-      { value: 'Telegram', label: 'production alerting', note: 'Alerts sent by a bot' },
-      { value: 'FastAPI', label: 'backend', note: 'React and TypeScript frontend' },
-    ],
-    lessons: [],
-    stack: [
-      { group: 'Frontend', items: ['React', 'TypeScript'] },
-      { group: 'Backend', items: ['FastAPI', 'PostgreSQL', 'Supabase', 'Kafka', 'Object storage'] },
-      { group: 'AI & identity', items: ['Agno (LLM agents)', 'Keycloak SSO', 'RBAC', 'Telegram bot alerting'] },
-    ],
-    links: [],
-    privateWork: true,
-  },
-
-  /* ------------------------------------------------------------------ */
-  sahara: {
-    tagline:
-      'A legal-drafting application for a government legal bureau, with AI review on versioned master prompts.',
-    role: 'AI Native Engineer, full-stack',
-    context: [
-      'SAHARA is a drafting application for a government legal bureau that prepares decrees (SK) and governor regulations (Pergub).',
-      'It has four parts: AI review on versioned master prompts, a 16-step SK workflow and an 18-step Pergub workflow, a home screen for each role, and an internal log application.',
-    ],
-    challenge:
-      'Bring AI review, the SK and Pergub drafting workflows, per-role home screens and an internal log application together in one system.',
-    approach: [
-      {
-        title: 'AI review on versioned master prompts',
-        body: 'The AI review runs on master prompts, and the prompts are versioned.',
-      },
-      {
-        title: 'SK and Pergub workflows',
-        body: 'Decrees (SK) follow a 16-step workflow and governor regulations (Pergub) an 18-step workflow.',
-      },
-      {
-        title: 'A home screen per role',
-        body: 'Each role has its own home screen.',
-      },
-      {
-        title: 'Internal log application',
-        body: 'An internal log application sits alongside the drafting application.',
-      },
-    ],
-    resultsTitle: 'At a glance',
-    results: [
-      { value: '16', label: 'steps in the SK workflow', note: 'Decrees' },
-      { value: '18', label: 'steps in the Pergub workflow', note: 'Governor regulations' },
-      { value: 'Versioned', label: 'master prompts', note: 'For the AI review' },
-      { value: 'Per role', label: 'home screens', note: 'One for each role' },
-    ],
-    lessons: [],
-    stack: [
-      { group: 'Frontend', items: ['React', 'TypeScript'] },
-      { group: 'Backend', items: ['FastAPI', 'PostgreSQL'] },
-      { group: 'AI & identity', items: ['Agno (LLM agents)', 'Versioned prompts', 'Keycloak SSO'] },
-    ],
-    links: [],
-    privateWork: true,
-  },
-
-  /* ------------------------------------------------------------------ */
-  'adumas-mcp': {
-    tagline:
-      'An MCP server that gives an internal AI assistant access to ADUMAS complaint data and generates infographics from it.',
-    role: 'AI engineer',
-    context: [
-      'adumas-mcp is a Model Context Protocol server. It lets an internal AI assistant query ADUMAS complaint data.',
-      'It exposes 14 tools and generates three kinds of infographic: choropleth maps, donut charts and trend charts.',
-    ],
-    challenge:
-      'Give an internal AI assistant access to ADUMAS complaint data through MCP tools, and generate infographics from that data.',
-    approach: [
-      {
-        title: 'Fourteen MCP tools',
-        body: 'The server exposes 14 MCP tools over ADUMAS complaint data.',
-      },
-      {
-        title: 'Infographics from the server',
-        body: 'The server generates choropleth maps, donut charts and trend charts.',
-      },
-    ],
-    resultsTitle: 'At a glance',
-    results: [
-      { value: '14', label: 'MCP tools', note: 'Over ADUMAS complaint data' },
-      { value: '3', label: 'infographic types', note: 'Choropleth, donut and trend' },
-      { value: 'Internal', label: 'AI assistant', note: 'The client of the server' },
-    ],
-    lessons: [],
-    stack: [
-      { group: 'Protocol', items: ['Model Context Protocol', 'MCP Python SDK'] },
-      { group: 'Visuals', items: ['Choropleth maps', 'Donut charts', 'Trend charts'] },
-      { group: 'Language', items: ['Python'] },
-    ],
-    links: [],
-    privateWork: true,
-  },
-
-  /* ------------------------------------------------------------------ */
-  'gco-template': {
-    tagline:
-      'A multi-tenant dashboard template for regional governments, migrated from a legacy ERP dashboard system.',
-    role: 'AI Native Engineer, full-stack',
-    context: [
-      'GCO Template is a migration of a legacy ERP dashboard system into one multi-tenant dashboard template.',
-      'It is deployed for several regional governments. It uses Mapbox for maps and ECharts for the other panels, and an AI assistant is embedded in the template.',
-    ],
-    challenge:
-      'Migrate a legacy ERP dashboard system into one multi-tenant template for regional governments.',
-    approach: [
-      {
-        title: 'Migration from the legacy ERP',
-        body: 'The dashboards were migrated from a legacy ERP dashboard system into the template.',
-      },
-      {
-        title: 'Multi-tenant template',
-        body: 'One template serves each regional government as a separate tenant.',
-      },
-      {
-        title: 'Mapbox and ECharts',
-        body: 'Maps are built with Mapbox and the other panels with ECharts.',
-      },
-      {
-        title: 'Embedded AI assistant',
-        body: 'An AI assistant is embedded in the template.',
-      },
-    ],
-    resultsTitle: 'At a glance',
-    results: [
-      { value: 'Production', label: 'status', note: 'Deployed for several regional governments' },
-      { value: 'Multi-tenant', label: 'template', note: 'One template, a tenant per government' },
-      { value: 'Mapbox', label: 'maps', note: 'ECharts for the other panels' },
-      { value: 'Embedded', label: 'AI assistant', note: 'Part of the template' },
-    ],
-    lessons: [],
-    stack: [
-      { group: 'Frontend', items: ['React', 'TypeScript', 'Mapbox', 'ECharts'] },
-      { group: 'Backend', items: ['FastAPI', 'Multi-tenant'] },
-      { group: 'AI', items: ['Embedded AI assistant'] },
-    ],
-    links: [],
-    privateWork: true,
-  },
-
-  /* ------------------------------------------------------------------ */
-  'sso-onboarding': {
-    tagline:
-      'Onboarding government applications onto one shared Keycloak SSO over OIDC, with a standard login page, roles and entitlements.',
-    role: 'AI Native Engineer, identity integration',
-    context: [
-      'Many government applications were onboarded onto one shared Keycloak SSO over OIDC.',
-      'As part of the onboarding, the login page, the role names and the entitlements were standardised across those applications.',
-    ],
-    challenge:
-      'Move many government applications onto one shared SSO, and standardise the login page, roles and entitlements across them.',
-    approach: [
-      {
-        title: 'Keycloak over OIDC',
-        body: 'Each application signs in through the shared Keycloak over OIDC.',
-      },
-      {
-        title: 'A standard login page',
-        body: 'The applications share one standard login page.',
-      },
-      {
-        title: 'Standard roles',
-        body: 'Role names are standardised across the applications.',
-      },
-      {
-        title: 'Standard entitlements',
-        body: 'Entitlements are standardised across the applications.',
-      },
-    ],
-    resultsTitle: 'At a glance',
-    results: [
-      { value: 'Shared', label: 'SSO', note: 'For many government applications' },
-      { value: 'Keycloak', label: 'identity provider', note: 'Over OIDC' },
-      { value: 'Standard', label: 'login, roles and entitlements', note: 'Across the onboarded applications' },
-    ],
-    lessons: [],
-    stack: [
-      { group: 'Identity', items: ['Keycloak', 'OIDC', 'SSO'] },
-      { group: 'Authorisation', items: ['RBAC', 'Entitlements'] },
-    ],
-    links: [],
-    privateWork: true,
-  },
-
-  /* ------------------------------------------------------------------ */
   'cloud-seeding-hunter': {
     tagline:
       'An offline edge-ML classifier, and the Flutter field app that puts it in a pilot’s hands.',
@@ -488,8 +259,8 @@ const caseStudies = {
         body: 'One gateway process reaches Telegram, Discord, Slack, WhatsApp, Signal and the CLI with conversation continuity across all of them, plus a built-in cron scheduler for recurring reports described in plain language.',
       },
       {
-        title: 'Put a recurring job on the scheduler',
-        body: 'A cron job on the scheduler runs ADUMAS complaint auto-disposition every 10 minutes.',
+        title: 'Give it a job that runs without anyone asking',
+        body: 'The clearest use so far is a cron job that runs every 10 minutes and dispositions incoming public complaints on the ADUMAS platform to the agency responsible for them, so routine routing no longer waits for someone to open a queue.',
       },
     ],
     results: [
@@ -519,6 +290,250 @@ const caseStudies = {
     links: [
       { label: 'Hermes Agent (Nous Research)', href: 'https://github.com/NousResearch/hermes-agent', kind: 'github' },
     ],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Client work. These studies follow the rules noted on `workProjects` in
+     profile.js: no production figures, no client or agency names, no real
+     data or screenshots, no internal links. Results tiles describe scope,
+     not outcomes, and the section is titled accordingly. */
+  adumas: {
+    tagline:
+      'A public-complaint platform for a provincial government, from the citizen’s report to the agency that has to answer it.',
+    role: 'AI Native Engineer, full stack',
+    resultsTitle: 'At a glance',
+    context: [
+      'When citizens report a problem to their provincial government, the report is only useful if it reaches the regional agency (OPD) responsible for it, and if someone can see whether that agency is actually responding. Without a shared system, that routing happens by hand and the follow-up happens not at all.',
+      'ADUMAS is the platform that holds that process together. My part was the path a complaint takes after it arrives, the view leadership uses to see how agencies are doing, and the plumbing that keeps the whole thing secure and observable in production.',
+    ],
+    challenge:
+      'Turn a complaint into an accountable piece of work: verified, sent to the right agency, tracked until it is handled, and visible to the people who need to know, with access limited to what each role should see.',
+    approach: [
+      {
+        title: 'Verification before disposition',
+        body: 'I built the flow that takes a complaint through verification and then dispositions it to the responsible agency. Making verification an explicit step keeps duplicates and unclear reports from landing on an agency’s desk as if they were ready to act on.',
+      },
+      {
+        title: 'A dashboard about agencies, not just complaints',
+        body: 'The agency performance dashboard answers the question leadership actually asks: which agencies are keeping up and which are falling behind.',
+      },
+      {
+        title: 'Reports that write themselves',
+        body: 'Recurring reports are generated automatically from the platform’s data instead of being assembled by hand each period.',
+      },
+      {
+        title: 'Roles on top of shared SSO',
+        body: 'Access is role-based and sits on Keycloak single sign-on. Each role sees and does only what it should, and sign-in goes through the same identity provider as other government applications.',
+      },
+      {
+        title: 'Alerts where the team already is',
+        body: 'Production problems are pushed to a Telegram bot, so the team hears about a failure in the chat they already watch rather than from a user.',
+      },
+    ],
+    results: [
+      { value: 'End-to-end', label: 'complaint workflow', note: 'Verification through disposition to the responsible agency' },
+      { value: 'Per agency', label: 'performance view', note: 'Which agencies are keeping up, and which are not' },
+      { value: 'Keycloak SSO', label: 'role-based access', note: 'Shared sign-in, permissions per role' },
+      { value: 'Telegram', label: 'production alerting', note: 'Failures reach the team in its own chat' },
+    ],
+    lessons: [
+      'A complaint system is really an accountability system. The routing matters, but the part that changes behaviour is making each agency’s response visible.',
+      'Alerting is a feature, not an afterthought. A platform the public depends on has to tell its own team when something breaks, before anyone outside notices.',
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'TypeScript'] },
+      { group: 'Backend', items: ['FastAPI', 'PostgreSQL', 'Supabase', 'Kafka'] },
+      { group: 'Identity & AI', items: ['Keycloak', 'Agno'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  sahara: {
+    tagline:
+      'A drafting assistant that walks a government legal bureau through writing decrees and regulations, with AI review at each step.',
+    role: 'AI Native Engineer, full stack',
+    resultsTitle: 'At a glance',
+    context: [
+      'Legal drafting in government follows a fixed procedure. A decree or a regulation passes through a defined sequence of steps and reviewers, and each step has its own expectations about form and content. When that procedure lives in people’s heads and in shared folders, drafts stall and reviews repeat.',
+      'SAHARA puts the procedure into the tool. It guides a drafter through each required step, uses AI to review the text along the way, and gives every role a starting screen built around what that role has to do next.',
+    ],
+    challenge:
+      'Encode a formal legal-drafting procedure into software that guides people through it, and add AI review that the bureau can trust and adjust without a code release.',
+    approach: [
+      {
+        title: 'Model the procedure, step by step',
+        body: 'Decrees (SK) follow a 16-step flow and governor regulations (Pergub) follow an 18-step flow, each modelled as an explicit sequence so a draft always knows where it is and what comes next.',
+      },
+      {
+        title: 'AI review on versioned master prompts',
+        body: 'The AI review runs on master prompts that are versioned. A change to how drafts are reviewed is a new prompt version that can be compared and rolled back, not an untracked edit.',
+      },
+      {
+        title: 'A home screen per role',
+        body: 'Each role lands on a home screen built around its own work: what is waiting for it, and what it can act on now. Nobody has to hunt through every draft to find theirs.',
+      },
+      {
+        title: 'An internal log app',
+        body: 'A separate internal logging application records what happens in the system, so the team can trace activity and investigate problems without digging through raw server logs.',
+      },
+    ],
+    results: [
+      { value: '16 steps', label: 'decree (SK) flow', note: 'Each step explicit in the workflow' },
+      { value: '18 steps', label: 'regulation (Pergub) flow', note: 'A separate sequence for regulations' },
+      { value: 'Versioned', label: 'master prompts', note: 'AI review changes are tracked and reversible' },
+      { value: 'Per role', label: 'home screens', note: 'Each user starts from their own work' },
+    ],
+    lessons: [
+      'In a regulated process the prompt is part of the procedure. Versioning it like code is what makes AI review something a legal team can sign off on.',
+      'Guiding people through a known procedure is often worth more than generating text for them. The structure is what keeps drafts moving.',
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'TypeScript'] },
+      { group: 'Backend', items: ['FastAPI', 'PostgreSQL'] },
+      { group: 'Identity & AI', items: ['Agno', 'Keycloak'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  'adumas-mcp': {
+    tagline:
+      'An MCP server that lets an internal AI assistant query complaint data and return the answer as an infographic.',
+    role: 'AI Native Engineer',
+    resultsTitle: 'At a glance',
+    context: [
+      'An assistant that can only talk about data in sentences leaves the useful part of the work undone. Someone still has to pull the figures, pick a chart and make it presentable before the answer can go into a briefing.',
+      'adumas-mcp gives the internal AI assistant direct, structured access to complaint data through the Model Context Protocol, and lets it produce the visual itself: a map by region, a breakdown, or a trend over time.',
+    ],
+    challenge:
+      'Expose complaint data to an AI assistant through a well-defined set of tools, and let it turn a question into a finished infographic rather than raw numbers.',
+    approach: [
+      {
+        title: 'Narrow tools instead of open queries',
+        body: 'The server exposes 14 purpose-built tools over MCP. Each one answers a defined kind of question, which keeps the assistant’s access predictable and its answers consistent.',
+      },
+      {
+        title: 'Three kinds of infographic',
+        body: 'Choropleth maps for where complaints come from, donut charts for how they break down, and trend charts for how they change over time. Between them they cover most of the questions a briefing asks.',
+      },
+      {
+        title: 'Built for the assistant, not a person',
+        body: 'Tool names, inputs and outputs are designed for a model to choose and call correctly, so the assistant can go from a plain-language question to the right tool without a human translating.',
+      },
+    ],
+    results: [
+      { value: '14', label: 'MCP tools', note: 'Each scoped to one kind of question' },
+      { value: '3', label: 'infographic types', note: 'Choropleth · donut · trend' },
+      { value: 'MCP', label: 'standard protocol', note: 'Any MCP-capable assistant can use it' },
+    ],
+    lessons: [
+      'The shape of the tool set decides how well an assistant behaves. Many small, well-named tools beat one powerful one the model has to guess how to use.',
+      'For an internal assistant, the deliverable is often a picture. Generating the chart closes the loop that a text answer leaves open.',
+    ],
+    stack: [
+      { group: 'Server', items: ['Python', 'Model Context Protocol'] },
+      { group: 'Output', items: ['Choropleth maps', 'Donut charts', 'Trend charts'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  'gco-template': {
+    tagline:
+      'A multi-tenant dashboard template for regency governments, migrated from a legacy ERP dashboard, with maps and an embedded AI assistant.',
+    role: 'AI Native Engineer, full stack',
+    resultsTitle: 'At a glance',
+    context: [
+      'Dashboards built one client at a time drift apart. Each copy gets its own fixes and its own bugs, and an improvement made for one government never reaches the others.',
+      'GCO Template replaces that with one template migrated from a legacy ERP dashboard. Each regency government runs as a tenant of the same codebase, with a Mapbox map at its centre and an AI assistant built into the dashboard.',
+    ],
+    challenge:
+      'Migrate a legacy ERP dashboard into a single multi-tenant template that several regency governments can run, without losing what the old dashboard did.',
+    approach: [
+      {
+        title: 'Migrate, then generalise',
+        body: 'The template started as a migration of the legacy ERP dashboard, then became the common base that each government’s dashboard is built from.',
+      },
+      {
+        title: 'One codebase, many tenants',
+        body: 'Each regency government is a tenant of the same template rather than a fork. A fix or a feature lands once and reaches every tenant.',
+      },
+      {
+        title: 'Maps first',
+        body: 'Government data is mostly about places, so Mapbox maps sit at the centre of the dashboard, with ECharts handling the charts around them.',
+      },
+      {
+        title: 'An assistant inside the dashboard',
+        body: 'An embedded AI assistant lets users ask questions about what they are looking at without leaving the dashboard.',
+      },
+    ],
+    results: [
+      { value: 'Multi-tenant', label: 'architecture', note: 'One template serving several regency governments' },
+      { value: 'Migrated', label: 'from legacy ERP', note: 'One template in place of one-off dashboards' },
+      { value: 'Mapbox', label: 'map-centred UI', note: 'ECharts for the charts around it' },
+      { value: 'Embedded', label: 'AI assistant', note: 'Questions answered in place' },
+    ],
+    lessons: [
+      'A template is only worth having if tenants cannot quietly fork it. The discipline is in keeping per-government differences as configuration, not code.',
+      'A migration is the moment to decide what should be shared. Moving a legacy dashboard as-is would have carried its one-off design into the new system.',
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'TypeScript', 'Mapbox', 'ECharts'] },
+      { group: 'Backend', items: ['FastAPI'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  'sso-onboarding': {
+    tagline:
+      'Bringing many government applications onto one shared Keycloak/OIDC sign-on, with a standard login page, role model and entitlements.',
+    role: 'AI Native Engineer, identity integration',
+    resultsTitle: 'At a glance',
+    context: [
+      'Government applications are often built by different teams at different times, and each one tends to ship its own login, its own idea of a role and its own way of granting access. Users end up with a different account per app, and nobody can say in one place who can do what.',
+      'This work moves those applications onto a shared single sign-on built on Keycloak and OpenID Connect, and agrees on one way of doing login, roles and entitlements across them.',
+    ],
+    challenge:
+      'Onboard many separately built applications onto one identity provider, and make the login experience, roles and entitlements consistent without breaking how each app already works.',
+    approach: [
+      {
+        title: 'One identity provider over OIDC',
+        body: 'Every application authenticates against the shared Keycloak deployment using OpenID Connect, so a user has one account and one sign-in across all of them.',
+      },
+      {
+        title: 'A standard login page',
+        body: 'The login page is standardised, so users see the same, recognisable sign-in whichever application sent them there.',
+      },
+      {
+        title: 'Shared roles and entitlements',
+        body: 'Roles and entitlements follow one model instead of each application inventing its own, which makes access easier to grant, review and revoke.',
+      },
+      {
+        title: 'Onboarding as a repeatable process',
+        body: 'Each new application goes through the same onboarding steps, so adding the next one is routine rather than a fresh integration project.',
+      },
+    ],
+    results: [
+      { value: 'Single', label: 'sign-on', note: 'One account across onboarded applications' },
+      { value: 'OIDC', label: 'standard protocol', note: 'On a shared Keycloak deployment' },
+      { value: 'Standard', label: 'login page', note: 'The same sign-in everywhere' },
+      { value: 'Shared', label: 'role model', note: 'Entitlements defined once, applied everywhere' },
+    ],
+    lessons: [
+      'Most of SSO is agreement, not protocol. OIDC is the easy part; settling on one role model across teams is the work.',
+      'Making onboarding a repeatable process is what lets a shared identity platform grow past its first few applications.',
+    ],
+    stack: [
+      { group: 'Identity', items: ['Keycloak', 'OpenID Connect', 'RBAC'] },
+    ],
+    links: [],
     privateWork: true,
   },
 
