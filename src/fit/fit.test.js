@@ -83,10 +83,16 @@ describe('evidence', () => {
      Airflow", "rather than native Slicers and PivotTables"). */
   it.each([
     'orchestration', 'aws', 'azure', 'docker', 'kubernetes', 'tableau', 'spark', 'databricks', 'dbt', 'langchain',
-    'fine-tuning', 'deep-learning', 'computer-vision', 'nlp', 'tensorflow', 'excel-advanced', 'java', 'streaming',
+    'fine-tuning', 'deep-learning', 'computer-vision', 'nlp', 'tensorflow', 'excel-advanced', 'java',
     'ci-cd', 'causal-inference', 'web-analytics', 'bigquery', 'snowflake',
   ])('claims no direct evidence for %s', (id) => {
     expect(evidenceFor(id)).toEqual([])
+  })
+
+  /* ADUMAS runs on Kafka, so streaming moved off the list above. It should
+     point at that project and nothing else. */
+  it('backs Kafka / streaming with ADUMAS only', () => {
+    expect(evidenceFor('streaming').map((e) => e.key)).toEqual(['project:adumas'])
   })
 
   it('does not read the multi-agent simulation job as AI agent work', () => {

@@ -9,6 +9,259 @@
 
 const caseStudies = {
   /* ------------------------------------------------------------------ */
+  /* Office work at PT Ebdesk Teknologi. Clients are described ("a
+     provincial government", "regency governments") and never named. No
+     screenshots, no real records, and no links to internal URLs or client
+     domains. The production figures were cleared for publication. */
+  adumas: {
+    tagline:
+      'A public-complaint intelligence platform for a provincial government, carrying a complaint from the citizen who sent it to the agency that has to act on it.',
+    role: 'AI Native Engineer, full-stack',
+    context: [
+      'Citizens send complaints to a provincial government through several channels at once, WhatsApp and QR codes among them. Each one has to be checked, sorted out from the spam, and handed to the regional agency (OPD) that is actually responsible. When that hand-off is manual, complaints wait in an inbox and nobody can say which agency is slow.',
+      'ADUMAS is the platform that does the hand-off. I built the modules that move a complaint from verification to disposition, the dashboards that show how each agency is doing with what it was given, and the operational pieces that keep the thing running in production.',
+    ],
+    challenge:
+      'Route every legitimate complaint to the right agency quickly, give leadership a performance view of 47 agencies they can trust, and keep it observable in production, without one account being able to see more than its role allows.',
+    approach: [
+      {
+        title: 'Verification first, then disposition',
+        body: 'A complaint is verified before it is routed, so what is not a real complaint can be set aside instead of landing on an agency’s desk. Once verified, the disposition step assigns it to the responsible agency.',
+      },
+      {
+        title: 'Dashboards per agency, not just totals',
+        body: 'The performance dashboards break the numbers down by agency rather than stopping at a provincial total. A total hides the agency that is falling behind; a per-agency view is something a supervisor can act on.',
+      },
+      {
+        title: 'Reports that write themselves',
+        body: 'Reports are generated automatically from the platform’s own data, so nobody assembles them by hand and a report does not depend on someone remembering to build it.',
+      },
+      {
+        title: 'Access decided by role, signed in once',
+        body: 'Role-based access control sits on a shared Keycloak SSO, so what an account can see follows from its role, and accounts are managed in one identity provider rather than in a user table per application.',
+      },
+      {
+        title: 'Alerting where the team already is',
+        body: 'Production alerts go to a Telegram bot, so a failure in the pipeline reaches an engineer’s phone instead of waiting in a log file until somebody happens to look.',
+      },
+      {
+        title: 'The platform underneath',
+        body: 'The application runs on FastAPI, PostgreSQL and Supabase behind a React and TypeScript frontend, with Kafka for event streaming, S3 object storage, and LLM agents built on Agno.',
+      },
+    ],
+    results: [
+      { value: '13,700+', label: 'complaints handled', note: 'Since July 2026, 5,900+ of them flagged as spam' },
+      { value: '46 of 47', label: 'agencies using it', note: 'Regional agencies (OPD) of a provincial government' },
+      { value: '96%', label: 'of WhatsApp and QR complaints dispositioned', note: 'At a median of 9 hours' },
+      { value: '120+', label: 'monthly active users', note: 'Across the agencies on the platform' },
+    ],
+    lessons: [
+      'More than 40% of what came in was flagged as spam. That is the case for verifying before routing: dispositioning first and cleaning up afterwards would have handed every agency the noise along with the work.',
+      'Adoption is a metric worth watching as closely as speed. A median disposition time only means something if nearly every agency is actually on the platform, and 46 of 47 is what makes the 9-hour figure representative.',
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'TypeScript'] },
+      { group: 'Backend', items: ['FastAPI', 'PostgreSQL', 'Supabase', 'Kafka', 'Object storage'] },
+      { group: 'AI & identity', items: ['Agno (LLM agents)', 'Keycloak SSO', 'RBAC', 'Telegram bot alerting'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  sahara: {
+    tagline:
+      'A drafting assistant for a government legal bureau: AI review on versioned prompts, inside the workflow the bureau already follows.',
+    role: 'AI Native Engineer, full-stack',
+    context: [
+      'A government legal bureau drafts decrees (SK) and governor regulations (Pergub), and each kind of document follows a fixed sequence of drafting, review and approval steps. The sequence is the real product: skip a step and the document is not valid, whatever its wording says.',
+      'SAHARA puts that sequence into software and adds an AI reviewer to it. The goal was never to let a model write law. It was to give the drafters a careful second reader that works inside the procedure instead of next to it.',
+    ],
+    challenge:
+      'Add AI review to legal drafting without letting it become a black box: every review has to be traceable to the exact instructions it ran on, and every step has to match the procedure the bureau is bound by.',
+    approach: [
+      {
+        title: 'The workflow is the spine',
+        body: 'Decrees run through a 16-step workflow and governor regulations through an 18-step one. The application carries a document through those steps in order, instead of relying on people to remember where it is.',
+      },
+      {
+        title: 'Versioned master prompts',
+        body: 'The AI review runs on master prompts that are versioned like code, so a change to what the model is told to check is a deliberate, recorded change rather than an edit nobody can trace.',
+      },
+      {
+        title: 'A home screen per role',
+        body: 'Each role lands on its own home screen built around the work that role does, rather than one shared screen everybody has to filter.',
+      },
+      {
+        title: 'An internal log application',
+        body: 'A separate internal log application gives the team one place to look when something in the system needs explaining, without cluttering the drafting screens.',
+      },
+      {
+        title: 'One sign-on with the rest of the estate',
+        body: 'Access goes through Keycloak, the same identity provider the other government applications use, so a bureau account and its role come from one place.',
+      },
+    ],
+    results: [
+      { value: '16', label: 'steps in the decree workflow', note: 'Decrees (SK)' },
+      { value: '18', label: 'steps in the regulation workflow', note: 'Governor regulations (Pergub)' },
+      { value: 'Versioned', label: 'master prompts', note: 'Changes to the AI review are recorded' },
+      { value: 'Per role', label: 'home screens', note: 'Built around the work each role does' },
+    ],
+    lessons: [
+      'In a regulated workflow the AI is the smallest part. Most of the work was encoding the procedure correctly, because a good review attached to a step the document should never have reached is still a wrong outcome.',
+      'Prompts are configuration that changes behaviour, so they deserve the same versioning as code. Without it, there is no way to explain why a review said what it said once the prompt has moved on.',
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'TypeScript'] },
+      { group: 'Backend', items: ['FastAPI', 'PostgreSQL'] },
+      { group: 'AI & identity', items: ['Agno (LLM agents)', 'Versioned prompts', 'Keycloak SSO'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  'adumas-mcp': {
+    tagline:
+      'An MCP server that lets an internal AI assistant answer questions about public complaints, and draw the chart that goes with the answer.',
+    role: 'AI engineer',
+    context: [
+      'ADUMAS holds the complaint data, but the people asking questions about it are not going to write SQL. They want to ask an assistant which regions complained most this month, and get back something they can put in a briefing.',
+      'adumas-mcp is the bridge. It exposes the complaint data to an internal AI assistant through the Model Context Protocol, and it renders the infographic as well as the number, so the answer arrives already in the shape it will be used in.',
+    ],
+    challenge:
+      'Give an AI assistant useful access to production complaint data through narrow, purpose-built tools, and have it produce publication-ready visuals rather than a table someone has to chart afterwards.',
+    approach: [
+      {
+        title: 'Fourteen tools, each with one job',
+        body: 'The server exposes 14 MCP tools rather than a single open query endpoint. Each one answers a defined kind of question, which keeps the assistant on paths that are known to return sensible results.',
+      },
+      {
+        title: 'Charts as a tool, not an afterthought',
+        body: 'Infographics are generated by the server: choropleth maps for where complaints come from, donut charts for how they split by category, and trend lines for how they move over time.',
+      },
+      {
+        title: 'Same data as the platform',
+        body: 'The tools read ADUMAS complaint data directly, so the assistant answers from the platform’s data rather than from an export that goes stale.',
+      },
+      {
+        title: 'Built on the same pattern as my earlier MCP work',
+        body: 'It follows the approach of my open-source MCP data analyst: narrow, typed tools that give the agent the shape of the data rather than an unbounded console.',
+      },
+    ],
+    results: [
+      { value: '14', label: 'MCP tools', note: 'Each scoped to one kind of question' },
+      { value: '3', label: 'infographic types', note: 'Choropleth, donut and trend' },
+      { value: 'Internal', label: 'AI assistant', note: 'Answers about complaint data in chat' },
+    ],
+    lessons: [
+      'An assistant that returns a number still leaves the user with work to do. Returning the chart is what turned it from a lookup tool into something people could hand straight to a reader.',
+      'More tools with narrower jobs beat one flexible tool. Fourteen is more surface to maintain, but each one is easier to test and harder for a model to misuse.',
+    ],
+    stack: [
+      { group: 'Protocol', items: ['Model Context Protocol', 'MCP Python SDK'] },
+      { group: 'Visuals', items: ['Choropleth maps', 'Donut charts', 'Trend charts'] },
+      { group: 'Language', items: ['Python'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  'gco-template': {
+    tagline:
+      'One multi-tenant dashboard template for local governments, migrated off a legacy ERP system and live in two regencies.',
+    role: 'AI Native Engineer, full-stack',
+    context: [
+      'The legacy ERP dashboard system was fragmented: dashboards built separately, so bug handling was slow and inconsistent from one to the next, and every new government meant more of the same.',
+      'GCO Template replaces that with one multi-tenant template. A new regency or city is a tenant on the template, not another dashboard to build and maintain on its own.',
+    ],
+    challenge:
+      'Migrate a sprawl of legacy ERP dashboards onto a single multi-tenant template without losing what each government relied on, and make a new deployment a matter of configuration.',
+    approach: [
+      {
+        title: 'Tenancy designed in, not bolted on',
+        body: 'One template serves every government as a separate tenant, so a fix made in the template reaches all of them instead of one dashboard at a time.',
+      },
+      {
+        title: 'Maps as a first-class panel',
+        body: 'Mapbox carries the spatial views, because most questions a local government asks of its data start with "where". ECharts handles the rest of the panels.',
+      },
+      {
+        title: 'An assistant in the dashboard',
+        body: 'An AI assistant is embedded in the template itself, so every tenant gets it without a separate integration and users can ask about the data on the screen they are already looking at.',
+      },
+      {
+        title: 'Migrate, do not rewrite from memory',
+        body: 'The template is a migration of the legacy ERP dashboards, carried across onto the new stack, so governments keep the views they already relied on.',
+      },
+    ],
+    results: [
+      { value: '4', label: 'governments deployed', note: 'Regency and city governments' },
+      { value: '2', label: 'already live', note: 'In production use' },
+      { value: '1', label: 'template', note: 'Multi-tenant, replacing the legacy dashboards' },
+      { value: 'Embedded', label: 'AI assistant', note: 'Ships in the template, available to every tenant' },
+    ],
+    lessons: [
+      'The cost of fragmentation shows up as bugs, not as code size. A template only pays off when a fix made once is a fix made everywhere, which is why tenancy had to be part of the design rather than added later.',
+      'Four deployments and two live is the honest state of a rollout: a template is proven by each government that actually goes live on it, not by the number it is installed for.',
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'TypeScript', 'Mapbox', 'ECharts'] },
+      { group: 'Backend', items: ['FastAPI', 'Multi-tenant'] },
+      { group: 'AI', items: ['Embedded AI assistant'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  'sso-onboarding': {
+    tagline:
+      'Moving seven-plus government applications onto one shared Keycloak sign-on, and agreeing what a role means across all of them.',
+    role: 'AI Native Engineer, identity integration',
+    context: [
+      'Government applications built separately tend to grow separate logins: their own sign-in page, their own role names, their own idea of what an "admin" may do. Each one is reasonable alone; together they make access hard to reason about.',
+      'The fix was a shared Keycloak SSO over OIDC. The harder part was not the protocol; it was getting the applications to agree on roles and entitlements once they shared one identity provider.',
+    ],
+    challenge:
+      'Onboard a set of independently built government applications onto one SSO without breaking their existing users, and give roles and entitlements one meaning across all of them.',
+    approach: [
+      {
+        title: 'One identity provider, standard protocol',
+        body: 'Each application signs in through the shared Keycloak over OIDC, so authentication is the identity provider’s job and an application only has to trust its tokens.',
+      },
+      {
+        title: 'A standard login page',
+        body: 'The login page was standardised across applications, so users meet one familiar sign-in instead of a different screen per system.',
+      },
+      {
+        title: 'Roles with one meaning',
+        body: 'Role names were standardised across the estate, so a supervisor in one application is a supervisor in the next and permissions can be reasoned about from one place.',
+      },
+      {
+        title: 'Entitlements decide which apps you see',
+        body: 'Which applications a user may open is an entitlement managed centrally, so granting or revoking access is a single change rather than one per system.',
+      },
+    ],
+    results: [
+      { value: '7+', label: 'applications onboarded', note: 'Onto one shared SSO' },
+      { value: '1', label: 'identity provider', note: 'Keycloak over OIDC' },
+      { value: 'Standard', label: 'login, roles and entitlements', note: 'One definition across the estate' },
+    ],
+    lessons: [
+      'SSO is mostly a naming problem. The OIDC wiring is well documented; agreeing what each role is allowed to do across applications built by different people is where the time goes.',
+      'Central entitlements are what make offboarding real. Access you can revoke in one place is access you can actually account for.',
+    ],
+    stack: [
+      { group: 'Identity', items: ['Keycloak', 'OIDC', 'SSO'] },
+      { group: 'Authorisation', items: ['RBAC', 'Entitlements'] },
+    ],
+    links: [],
+    privateWork: true,
+  },
+
+  /* ------------------------------------------------------------------ */
   'cloud-seeding-hunter': {
     tagline:
       'An offline edge-ML classifier, and the Flutter field app that puts it in a pilot’s hands.',
@@ -258,6 +511,10 @@ const caseStudies = {
         title: 'Put it where the team already talks',
         body: 'One gateway process reaches Telegram, Discord, Slack, WhatsApp, Signal and the CLI with conversation continuity across all of them, plus a built-in cron scheduler for recurring reports described in plain language.',
       },
+      {
+        title: 'Put a recurring job on the scheduler',
+        body: 'The first production job is complaint auto-disposition for ADUMAS: a cron run every 10 minutes that picks up newly verified complaints and dispositions them to the responsible agency, instead of a person checking the queue.',
+      },
     ],
     results: [
       { value: 'Self-hosted', label: 'runtime', note: 'Internal infrastructure, no third-party cloud' },
@@ -268,6 +525,7 @@ const caseStudies = {
         label: 'provider-agnostic',
         note: 'Switched with one command, no code change',
       },
+      { value: '80', label: 'complaints auto-dispositioned', note: 'By a 10-minute cron, in its first two weeks' },
     ],
     /* Shown only while running the dev server, so the live page never
        advertises a gap. Replace it with a real figure and a results tile
