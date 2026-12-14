@@ -65,11 +65,11 @@ export const experiences = [
     stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Keycloak', 'LLM APIs'],
     bullets: [
       'Built modules of ADUMAS, a public-complaint platform for a provincial government: the verification-to-disposition flow to regional agencies (OPD), the OPD performance dashboard, automated reports, RBAC on Keycloak SSO, and production alerting through a Telegram bot',
-      'Built SAHARA for a government legal bureau: AI review on versioned master prompts, a 16-step decree (SK) workflow and an 18-step governor regulation (Pergub) workflow, a home screen per role, and an internal log application',
+      'Built the core modules of SAHARA, an AI legal-document drafting and review application for a government legal bureau: AI review on versioned master prompts, a 16-step decree (SK) workflow and an 18-step governor regulation (Pergub) workflow, a home screen per role, and an internal log application',
       'Wrote adumas-mcp, a 14-tool MCP server that gives an internal AI assistant the complaint data and generates choropleth, donut and trend infographics from it',
       'Migrated a legacy ERP dashboard system into GCO Template, a multi-tenant government dashboard with Mapbox maps, ECharts panels and an embedded AI assistant, deployed for several regional governments',
       'Onboarded many government applications onto a shared Keycloak / OIDC SSO, standardising login pages, roles and entitlements',
-      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data, running ADUMAS complaint auto-disposition as a cron job every 10 minutes',
+      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data, which auto-routes ADUMAS complaints to the responsible agency through a cron job every 10 minutes',
       'Researching additional applied-AI capabilities: multi-format data cleaning (documents, spreadsheets, video, audio, satellite imagery), handwritten-document extraction from scanned PDFs, and Google Earth Engine code generation',
     ],
   },
