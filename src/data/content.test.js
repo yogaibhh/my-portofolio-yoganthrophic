@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'vitest'
-import { projects, projectCategories, experiences, skillGroups, stats, socials, profile } from './profile'
+import {
+  projects,
+  projectCategories,
+  workProjects,
+  allProjects,
+  experiences,
+  skillGroups,
+  stats,
+  socials,
+  profile,
+} from './profile'
 import caseStudies from './caseStudies'
 import dashboards from './dashboards'
 import { roles, generalBrief } from './roles'
@@ -43,9 +53,49 @@ describe('projects', () => {
   })
 })
 
+describe('selected work', () => {
+  it('renders a label, title, problem and stack on every card', () => {
+    workProjects.forEach((w) => {
+      expect(w.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      expect(w.category, `${w.slug} category`).toBeTruthy()
+      expect(w.title, `${w.slug} title`).toBeTruthy()
+      expect(w.blurb, `${w.slug} problem`).toBeTruthy()
+      expect(w.tags.length, `${w.slug} stack`).toBeGreaterThan(0)
+      expect(w.icon, `${w.slug} icon`).toBeTruthy()
+    })
+  })
+
+  it('keeps slugs unique and gives every card a case study', () => {
+    const slugs = workProjects.map((w) => w.slug)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    slugs.forEach((slug) => expect(caseStudies[slug], `${slug} has no case study`).toBeTruthy())
+  })
+
+  it('lists every project page exactly once', () => {
+    const slugs = allProjects.map((p) => p.slug)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    workProjects.forEach((w) => expect(slugs).toContain(w.slug))
+  })
+
+  /* Client work: nothing that links out, and every study marked private.
+     Production figures and client names cannot be caught by a regex in
+     general, so this guards the parts that can. */
+  it('keeps client work private', () => {
+    const own = workProjects.filter((w) => !projects.some((p) => p.slug === w.slug))
+    own.forEach((w) => {
+      const study = caseStudies[w.slug]
+      expect(w.link, `${w.slug} links out`).toBeFalsy()
+      expect(study.privateWork, `${w.slug} is not marked private`).toBe(true)
+      expect(study.links ?? [], `${w.slug} study links out`).toHaveLength(0)
+      const text = JSON.stringify([w, study])
+      expect(text, `${w.slug} mentions a URL or domain`).not.toMatch(/https?:\/\/|www\.|\.go\.id|\.com\b|\.id\b/i)
+    })
+  })
+})
+
 describe('case studies', () => {
   it('maps every key onto a real project', () => {
-    const slugs = new Set(projects.map((p) => p.slug))
+    const slugs = new Set(allProjects.map((p) => p.slug))
     Object.keys(caseStudies).forEach((key) => {
       expect(slugs.has(key), `case study "${key}" matches no project slug`).toBe(true)
     })

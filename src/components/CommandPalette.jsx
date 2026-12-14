@@ -4,7 +4,7 @@ import Icon from './Icon'
 import useTheme from '../hooks/useTheme'
 import { sections, scrollToId } from '../data/nav'
 import dashboards from '../data/dashboards'
-import { profile, projects, socials } from '../data/profile'
+import { profile, allProjects, socials } from '../data/profile'
 import { roles } from '../data/roles'
 import { CV_URL } from '../data/links'
 
@@ -87,7 +87,7 @@ export default function CommandPalette({ onClose }) {
           navigate(`/for/${r.id}`)
         },
       })),
-      ...projects.map((pr) => ({
+      ...allProjects.map((pr) => ({
         group: 'Projects',
         label: pr.title,
         icon: pr.icon,

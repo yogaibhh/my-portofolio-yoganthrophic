@@ -103,7 +103,7 @@ export default function Projects() {
     <section id="projects" className="section-pad relative isolate overflow-hidden">
       <div className="shell relative z-[1]">
         <SectionHeading
-          eyebrow="Selected work"
+          eyebrow="Projects & open source"
           title="Projects I've shipped"
           lede="Edge-inference models, agentic tooling, analytics pipelines and BI dashboards, most of them open on GitHub."
         />

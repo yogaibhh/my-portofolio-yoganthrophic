@@ -7,7 +7,7 @@
    test rather than as a page nobody notices is missing. */
 
 import dashboards from '../src/data/dashboards.js'
-import { projects } from '../src/data/profile.js'
+import { allProjects } from '../src/data/profile.js'
 import caseStudies from '../src/data/caseStudies.js'
 import { roles, generalBrief, fitCheck, briefTitle } from '../src/data/roles.js'
 
@@ -49,7 +49,7 @@ export function buildRoutes() {
       description: r.description,
       priority: '0.8',
     })),
-    ...projects.map((p) => ({
+    ...allProjects.map((p) => ({
       path: `/project/${p.slug}`,
       title: `${p.title} · case study · ${NAME}`,
       description: caseStudies[p.slug]?.tagline ?? p.description,

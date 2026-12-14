@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { buildRoutes, canonical, SITE } from './routes.mjs'
-import { projects } from '../src/data/profile.js'
+import { allProjects as projects } from '../src/data/profile.js'
 import dashboards from '../src/data/dashboards.js'
 import { roles } from '../src/data/roles.js'
 

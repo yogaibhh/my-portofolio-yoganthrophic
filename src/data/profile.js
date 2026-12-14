@@ -294,6 +294,103 @@ export const projects = [
   },
 ]
 
+/* Client work from the AI Native role, shown in the "Selected work" section.
+   Same shape as `projects` so the case-study page renders either list.
+   `category` here is the card's label, not a filter-bar category.
+
+   House rules for this list and its case studies, because the work belongs
+   to clients: no production figures of any kind (volumes, users, agency
+   counts, timings, run counts), no client or agency names (say "a provincial
+   government" / "regency governments"), no screenshots or real data, and no
+   links to internal URLs or client domains. Product names are fine.
+
+   An entry whose slug already exists in `projects` (Hermes) is a pointer: its
+   card opens the existing case study instead of a new one. */
+export const workContext = {
+  company: 'PT Ebdesk Teknologi',
+  role: 'AI Native Engineer',
+  period: 'Jun 2026 to present',
+}
+
+export const workProjects = [
+  {
+    slug: 'adumas',
+    title: 'ADUMAS',
+    category: 'Platform',
+    blurb:
+      'Gets a public complaint from the moment it is filed to the regional agency that has to act on it, and shows who is keeping up.',
+    description:
+      'A public-complaint intelligence platform for a provincial government. I built the verification-to-disposition flow that routes each complaint to the responsible regional agency (OPD), the agency performance dashboard, automated reports, role-based access on Keycloak SSO, and production alerting through a Telegram bot.',
+    tags: ['React/TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase', 'Kafka', 'Keycloak', 'Agno'],
+    icon: 'layers',
+    link: '',
+  },
+  {
+    slug: 'sahara',
+    title: 'SAHARA',
+    category: 'Legal AI',
+    blurb:
+      'Helps a government legal bureau draft decrees and regulations through a guided, reviewable process instead of a blank document.',
+    description:
+      'A legal-drafting assistant for a government legal bureau: AI review driven by versioned master prompts, a 16-step flow for decrees (SK) and an 18-step flow for governor regulations (Pergub), a home screen shaped to each role, and an internal logging app.',
+    tags: ['React/TypeScript', 'FastAPI', 'PostgreSQL', 'Agno', 'Keycloak'],
+    icon: 'book',
+    link: '',
+  },
+  {
+    slug: 'adumas-mcp',
+    title: 'adumas-mcp',
+    category: 'MCP',
+    blurb:
+      'Lets the internal AI assistant answer questions about complaint data and hand back a finished infographic, not a table to chart by hand.',
+    description:
+      'An MCP server with 14 tools that gives the internal AI assistant access to complaint data and lets it produce infographics: choropleth maps, donut charts and trend lines.',
+    tags: ['Python', 'MCP'],
+    icon: 'terminal',
+    link: '',
+  },
+  {
+    slug: 'gco-template',
+    title: 'GCO Template',
+    category: 'Dashboard',
+    blurb:
+      'Replaces a one-off legacy ERP dashboard with a single multi-tenant template that each regency government gets its own instance of.',
+    description:
+      'A multi-tenant government dashboard template migrated from a legacy ERP dashboard, with Mapbox maps and an embedded AI assistant, now used by several regency governments.',
+    tags: ['React/TypeScript', 'FastAPI', 'Mapbox', 'ECharts'],
+    icon: 'grid',
+    link: '',
+  },
+  {
+    slug: 'hermes-agent',
+    title: 'Hermes',
+    category: 'Agent Ops',
+    blurb:
+      'Takes routine triage off people’s desks: a self-hosted agent runs a cron job every 10 minutes that dispositions incoming complaints automatically.',
+    tags: ['Hermes Agent', 'MCP', 'Cron', 'Self-hosted'],
+    icon: 'spark',
+  },
+  {
+    slug: 'sso-onboarding',
+    title: 'SSO Onboarding',
+    category: 'Platform',
+    blurb:
+      'Moves many separate government apps onto one shared sign-in, so login pages, roles and entitlements stop being reinvented per app.',
+    description:
+      'Onboarding many government applications onto a shared Keycloak/OIDC single sign-on, standardising the login page, the role model and entitlements across them.',
+    tags: ['Keycloak', 'OpenID Connect', 'RBAC', 'SSO'],
+    icon: 'shield',
+    link: '',
+  },
+]
+
+/* Every project with a page of its own, each once: the open-source and
+   personal list first, then client work that is not already in it. */
+export const allProjects = [
+  ...projects,
+  ...workProjects.filter((w) => !projects.some((p) => p.slug === w.slug)),
+]
+
 export const skillGroups = [
   {
     title: 'AI / ML',
