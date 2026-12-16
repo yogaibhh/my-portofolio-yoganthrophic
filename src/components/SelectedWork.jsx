@@ -8,7 +8,8 @@ import { workProjects, workContext } from '../data/profile'
 /* Client work from the current role. One card per project, and the whole
    card is the link to its case study. The card copy is the problem the
    project solves, never a production figure: see the rules on
-   `workProjects` in src/data/profile.js. */
+   `workProjects` in src/data/profile.js. The highlighted line is `ai`:
+   where the AI sits in the project. */
 function WorkCard({ project }) {
   const spotlight = useSpotlight()
 
@@ -30,7 +31,17 @@ function WorkCard({ project }) {
           {project.title}
         </h3>
 
-        <p className="mb-5 flex-1 text-sm leading-relaxed text-muted">{project.blurb}</p>
+        <p className="mb-4 flex-1 text-sm leading-relaxed text-muted">{project.blurb}</p>
+
+        {project.ai && (
+          <p className="mb-4 flex items-start gap-2 rounded-lg border border-primary/15 bg-primary/5 px-3 py-2.5 text-[13px] leading-snug text-body">
+            <Icon name="spark" size={14} className="mt-0.5 shrink-0 text-primary" />
+            <span>
+              <span className="sr-only">AI layer: </span>
+              {project.ai}
+            </span>
+          </p>
+        )}
 
         <ul className="mb-4 flex flex-wrap gap-1.5" aria-label="Stack">
           {project.tags.map((tag) => (
@@ -59,9 +70,17 @@ export default function SelectedWork() {
       <div className="shell relative z-[1]">
         <SectionHeading
           eyebrow="Selected work"
-          title="What I build at work"
-          lede={`Client projects from my role as ${workContext.role} at ${workContext.company} (${workContext.period}), mostly for provincial and regency governments. Client names, data and figures stay private.`}
-        />
+          title="AI for public-sector systems"
+          lede={`LLM features, MCP servers and agents, and the platforms they run on, built as ${workContext.role} at ${workContext.company} (${workContext.period}) for provincial and regency governments. Client names, data and figures stay private.`}
+        >
+          <Reveal delay={160} className="flex flex-wrap gap-2 text-xs">
+            {['LLM apps', 'MCP servers', 'Self-hosted agents', 'Python · FastAPI', 'Keycloak SSO'].map((t) => (
+              <span key={t} className="chip px-3 py-1.5 font-medium text-body">
+                {t}
+              </span>
+            ))}
+          </Reveal>
+        </SectionHeading>
 
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {workProjects.map((project, i) => (

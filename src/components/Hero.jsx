@@ -1,60 +1,41 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import useCountUp from '../hooks/useCountUp'
-import { profile, stats, socials } from '../data/profile'
+import { profile, heroStats, socials, headlinePillars, heroProof } from '../data/profile'
 import { CV_URL } from '../data/links'
 import { scrollToId } from '../data/nav'
 
-const reduceMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+/* One pillar of the LinkedIn headline, linked to the work that proves it. */
+function Pillar({ pillar }) {
+  const className =
+    'chip inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-body no-underline transition-colors duration-300 hover:border-primary hover:text-primary'
+  const inner = (
+    <>
+      <Icon name={pillar.icon} size={13} className="text-primary" />
+      {pillar.label}
+    </>
+  )
 
-/* Types a role out, holds, deletes, moves to the next one.
-   Falls back to plain static text when the visitor prefers reduced motion. */
-function RoleTyper({ roles }) {
-  const [index, setIndex] = useState(0)
-  const [text, setText] = useState(roles[0])
-  const [phase, setPhase] = useState('hold')
-  const [still] = useState(reduceMotion)
-
-  useEffect(() => {
-    if (still) return
-
-    const full = roles[index]
-    let timer
-
-    if (phase === 'typing') {
-      if (text.length < full.length) {
-        timer = setTimeout(() => setText(full.slice(0, text.length + 1)), 55)
-      } else {
-        timer = setTimeout(() => setPhase('hold'), 1900)
-      }
-    } else if (phase === 'hold') {
-      timer = setTimeout(() => setPhase('deleting'), 1900)
-    } else {
-      if (text.length > 0) {
-        timer = setTimeout(() => setText(full.slice(0, text.length - 1)), 28)
-      } else {
-        timer = setTimeout(() => {
-          setIndex((i) => (i + 1) % roles.length)
-          setPhase('typing')
-        }, 180)
-      }
-    }
-
-    return () => clearTimeout(timer)
-  }, [text, phase, index, roles, still])
-
-  if (still) return <span>{roles[0]}</span>
+  if (pillar.scrollTo) {
+    return (
+      <a
+        href={`#${pillar.scrollTo}`}
+        onClick={(e) => {
+          e.preventDefault()
+          scrollToId(pillar.scrollTo)
+        }}
+        className={className}
+      >
+        {inner}
+      </a>
+    )
+  }
 
   return (
-    <span className="inline-flex items-center">
-      <span>{text}</span>
-      <span className="caret h-[0.85em] self-center" aria-hidden="true" />
-      <span className="sr-only">{roles.join(', ')}</span>
-    </span>
+    <Link to={pillar.to} className={className}>
+      {inner}
+    </Link>
   )
 }
 
@@ -97,7 +78,7 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent-teal opacity-70 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-teal" />
             </span>
-            <span className="text-xs font-medium text-body">{profile.availability}</span>
+            <span className="text-xs font-medium text-body">{profile.heroAvailability}</span>
           </Reveal>
 
           <Reveal delay={70} className="flex items-center gap-3">
@@ -111,28 +92,35 @@ export default function Hero() {
             <span className="text-gradient">Ibrahim</span>
           </Reveal>
 
-          {/* Rotating role line */}
-          <Reveal
-            delay={210}
-            className="flex min-h-[2.5rem] items-center font-display text-[26px] leading-tight tracking-tight text-primary md:text-[34px]"
-          >
-            <RoleTyper roles={profile.roles} />
+          {/* The LinkedIn headline: the title, then its pillars as proof links */}
+          <Reveal delay={210} className="flex flex-col gap-3">
+            <p className="font-display text-[26px] leading-tight tracking-tight text-primary md:text-[34px]">
+              AI Engineer
+            </p>
+            <p className="sr-only">{profile.headline}</p>
+            <ul className="flex flex-wrap gap-2" aria-label="What I build">
+              {headlinePillars.map((pillar) => (
+                <li key={pillar.label}>
+                  <Pillar pillar={pillar} />
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal as="p" delay={280} className="max-w-xl text-base leading-relaxed text-body md:text-lg">
-            {profile.summary}
+            {profile.heroSummary}
           </Reveal>
 
           <Reveal delay={350} className="mt-2 flex flex-wrap items-center gap-3">
             <a
-              href="#projects"
+              href="#work"
               onClick={(e) => {
                 e.preventDefault()
-                scrollToId('projects')
+                scrollToId('work')
               }}
               className="btn btn-primary"
             >
-              Explore my work
+              See the AI systems I build
               <Icon name="arrowRight" size={16} />
             </a>
             <a href={CV_URL} download={profile.cvFile} className="btn btn-ghost">
@@ -180,13 +168,13 @@ export default function Hero() {
 
           {/* Stats strip */}
           <div className="mt-6 flex flex-wrap gap-y-6">
-            {stats.slice(0, 3).map((stat, i) => (
+            {heroStats.map((stat, i) => (
               <StatBlock key={stat.label} stat={stat} delay={420 + i * 70} />
             ))}
           </div>
         </div>
 
-        {/* ── Right column: live CV preview ──────────── */}
+        {/* ── Right column: proof panel, the CV one click away ── */}
         <Reveal variant="scale" delay={260} className="relative mx-auto w-full max-w-md lg:max-w-none">
           {/* Soft glow behind the card */}
           <div
@@ -194,7 +182,7 @@ export default function Hero() {
             className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-accent-teal/20 blur-2xl"
           />
 
-          <div className="ring-gradient relative flex aspect-[4/5] flex-col overflow-hidden rounded-2xl border border-hairline bg-surface-card shadow-[var(--shadow-xl)] sm:aspect-square lg:aspect-[4/5]">
+          <div className="ring-gradient relative flex flex-col overflow-hidden rounded-2xl border border-hairline bg-surface-card shadow-[var(--shadow-xl)] lg:min-h-[34rem]">
             {/* Window chrome */}
             <div className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-hairline-soft bg-canvas/90 px-4 py-3 backdrop-blur-sm">
               <div className="flex items-center gap-2">
@@ -204,7 +192,7 @@ export default function Hero() {
                   <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
                 </span>
                 <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                  Resume
+                  What I ship
                 </span>
               </div>
               <a
@@ -218,30 +206,42 @@ export default function Hero() {
               </a>
             </div>
 
-            <object data={CV_URL} type="application/pdf" className="min-h-0 w-full flex-1">
-              <div className="flex h-full flex-col items-center justify-center gap-3 px-6 py-8 text-center">
-                <Icon name="file" size={40} className="text-primary" />
-                <p className="text-sm text-muted">Inline preview isn&apos;t supported here.</p>
-                <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary py-2.5 text-sm">
-                  Open CV
-                </a>
-              </div>
-            </object>
+            {/* Proof panel: one row per headline pillar, each opening its case study */}
+            <ul className="flex min-h-0 flex-1 flex-col divide-y divide-hairline-soft overflow-y-auto">
+              {heroProof.map((item) => (
+                <li key={item.title} className="flex-1">
+                  <Link
+                    to={item.to}
+                    className="group flex h-full items-start gap-4 px-5 py-4 no-underline transition-colors duration-300 hover:bg-primary/5"
+                  >
+                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/12 text-primary transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+                      <Icon name={item.icon} size={17} />
+                    </span>
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                        {item.pillar}
+                      </span>
+                      <span className="flex items-center gap-1.5 text-[15px] font-semibold text-ink">
+                        {item.title}
+                        <Icon
+                          name="arrowRight"
+                          size={13}
+                          className="text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+                        />
+                      </span>
+                      <span className="text-[13px] leading-snug text-muted">{item.body}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-t border-hairline-soft bg-canvas/90 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+              <span className="text-muted-soft">Stack</span>
+              <span>Python · FastAPI · MCP · React/TypeScript · PostgreSQL</span>
+            </div>
           </div>
 
-          {/* Floating credential badges */}
-          <div className="float-slow pointer-events-none absolute -left-6 top-[20%] hidden rounded-xl border border-hairline bg-canvas/95 px-3.5 py-2.5 shadow-[var(--shadow-lg)] backdrop-blur-sm xl:block">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted">Based in</p>
-            <p className="text-sm font-medium text-ink">{profile.location}</p>
-          </div>
-
-          <div
-            className="float-slow pointer-events-none absolute -right-6 bottom-[14%] hidden rounded-xl border border-hairline bg-canvas/95 px-3.5 py-2.5 shadow-[var(--shadow-lg)] backdrop-blur-sm xl:block"
-            style={{ animationDelay: '-3s' }}
-          >
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted">Focus</p>
-            <p className="text-sm font-medium text-ink">Applied AI · Edge ML</p>
-          </div>
         </Reveal>
       </div>
 
