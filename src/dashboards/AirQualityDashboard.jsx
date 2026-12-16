@@ -156,7 +156,7 @@ export default function AirQualityDashboard() {
       <DashBar
         icon="waves"
         title="DKI Jakarta Air Quality"
-        subtitle="Jabodetabek · 20+ monitoring stations · 10-year record"
+        subtitle="Jabodetabek · monitoring-station network · synthetic demo data"
       >
         <Chip icon="map" value={air.kpis.stations}>
           Stations

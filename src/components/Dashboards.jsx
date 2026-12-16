@@ -49,6 +49,14 @@ export default function Dashboards() {
           })}
         </Reveal>
 
+        {/* A first thing to click, so the demo reads as interactive at a glance */}
+        <p className="mb-3 flex items-start gap-2 text-sm text-body" aria-live="polite">
+          <span className="mt-px shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
+            Try
+          </span>
+          <span>{active.tryThis[0]}</span>
+        </p>
+
         {/* Demo frame */}
         <Reveal variant="scale">
           <div
