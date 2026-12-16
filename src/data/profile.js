@@ -10,6 +10,9 @@ export const profile = {
   initials: 'YI',
   roles: ['AI Engineer', 'Data Scientist', 'Data Analyst', 'ML Practitioner'],
   tagline: 'AI Engineer · Data Scientist · Data Analyst',
+  /* Kept word for word in step with the LinkedIn headline. The hero renders
+     it as `headlinePillars` below, each pillar linked to its proof. */
+  headline: 'AI Engineer | LLM Apps, RAG & AI Agents (MCP) | Building AI for Public-Sector Systems | Python · FastAPI',
   location: 'Bogor, Indonesia',
   timezone: 'Asia/Jakarta',
   email: 'yoga.ibh205@gmail.com',
@@ -18,12 +21,17 @@ export const profile = {
      WhatsApp button on the site disappears with it. */
   whatsapp: '6281292358420',
   availability: 'Open to AI/ML, Data Science & Data Analyst roles',
+  /* The hero's badge: the hero speaks to AI Engineer hiring first. */
+  heroAvailability: 'Open to AI Engineer roles · Bogor, Indonesia · Remote or hybrid',
   workMode: 'Remote or hybrid',
   /* Optional. Set it (e.g. 'One month') and the recruiter briefs show it
      under "At a glance"; left out, the row is simply not rendered. */
   // noticePeriod: '',
   cvFile: 'Muhamad_Yoga_Ibrahim_CV_AI_Engineer.pdf',
   githubUser: 'yogaibhh',
+  /* Hero copy. Client work stays anonymous and figure-free here too. */
+  heroSummary:
+    'I build LLM applications, RAG pipelines and AI agents on the Model Context Protocol, and I put them to work inside public-sector systems: a legal-drafting assistant with versioned AI review, an MCP server that turns complaint data into finished infographics, and a self-hosted agent that routes incoming citizen complaints. Python and FastAPI on the backend, a data-engineering foundation underneath.',
   summary:
     'AI/ML engineer building edge-inference models, integrating LLM providers (OpenAI, Groq, OpenRouter, Deepgram) into production tooling, and shipping agentic workflows with the Model Context Protocol, backed by a data engineering foundation in Python, Elasticsearch and PostgreSQL.',
   bio: [
@@ -55,6 +63,64 @@ export const stats = [
   { id: 'dashboards', value: 9, suffix: '', label: 'Live dashboards shipped', hint: 'Interactive demos you can open on this site' },
 ]
 
+/* The hero's three numbers, chosen for AI Engineer screening. None of them
+   is a production figure from client work: they count what I have built. */
+export const heroStats = [
+  stats.find((s) => s.id === 'years'),
+  stats.find((s) => s.id === 'llm-providers'),
+  {
+    id: 'mcp-servers',
+    value: 3,
+    suffix: '',
+    label: 'MCP servers built',
+    hint: 'Read-only SQL analyst · Power BI report builder · complaint-data infographics',
+  },
+]
+
+/* The LinkedIn headline, split into the pillars the hero shows. Each one
+   links to the work that proves it, so a recruiter can check the claim in
+   one click. `to` is a route; `scrollTo` is a section id on the home page. */
+export const headlinePillars = [
+  { label: 'LLM Apps', icon: 'spark', to: '/project/sahara' },
+  { label: 'RAG', icon: 'book', to: '/project/rag-indonesian-wikipedia' },
+  { label: 'AI Agents (MCP)', icon: 'terminal', to: '/project/adumas-mcp' },
+  { label: 'Public-Sector Systems', icon: 'shield', scrollTo: 'work' },
+  { label: 'Python · FastAPI', icon: 'code', to: '/project/adumas' },
+]
+
+/* The hero's right-hand panel: one row per pillar, each a real project.
+   Client rows stay anonymous and figure-free, like the cards they open. */
+export const heroProof = [
+  {
+    pillar: 'LLM app',
+    title: 'SAHARA',
+    body: 'Legal-drafting assistant for a government legal bureau, with AI review on versioned master prompts.',
+    to: '/project/sahara',
+    icon: 'spark',
+  },
+  {
+    pillar: 'RAG',
+    title: 'RAG over Indonesian Wikipedia',
+    body: 'Hybrid dense + BM25 retrieval, and every citation in an answer checked in code rather than trusted.',
+    to: '/project/rag-indonesian-wikipedia',
+    icon: 'book',
+  },
+  {
+    pillar: 'MCP server',
+    title: 'adumas-mcp',
+    body: 'Lets an internal assistant query complaint data and hand back a finished infographic.',
+    to: '/project/adumas-mcp',
+    icon: 'terminal',
+  },
+  {
+    pillar: 'AI agent',
+    title: 'Hermes',
+    body: 'Self-hosted agent with read-only MCP access that routes incoming citizen complaints on a schedule.',
+    to: '/project/hermes-agent',
+    icon: 'layers',
+  },
+]
+
 export const experiences = [
   {
     role: 'AI Native Engineer',
@@ -69,7 +135,7 @@ export const experiences = [
       'Wrote adumas-mcp, a 14-tool MCP server that gives an internal AI assistant the complaint data and generates choropleth, donut and trend infographics from it',
       'Migrated a legacy ERP dashboard system into GCO Template, a multi-tenant government dashboard with Mapbox maps and an embedded AI assistant, used by several regency governments',
       'Onboarded government applications onto a shared Keycloak / OIDC SSO, standardising login pages, roles and entitlements',
-      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data; a cron job on it auto-dispositions incoming complaints every 10 minutes',
+      'Deployed a self-hosted Hermes Agent with read-only MCP access to internal data; a scheduled job on it auto-dispositions incoming complaints',
       'Researching additional applied-AI capabilities: multi-format data cleaning (documents, spreadsheets, video, audio, satellite imagery), handwritten-document extraction from scanned PDFs, and Google Earth Engine code generation',
     ],
   },
@@ -308,7 +374,12 @@ export const projects = [
    links to internal URLs or client domains. Product names are fine.
 
    An entry whose slug already exists in `projects` (Hermes) is a pointer: its
-   card opens the existing case study instead of a new one. */
+   card opens the existing case study instead of a new one.
+
+   `ai` is the card's "AI layer" line: where the AI sits in the project, or,
+   for platform work, what the AI systems rely on it for. Same rules apply.
+
+   Order is deliberate: the AI-heaviest work first, platform work after. */
 export const workContext = {
   company: 'PT Ebdesk Teknologi',
   role: 'AI Native Engineer',
@@ -317,18 +388,6 @@ export const workContext = {
 
 export const workProjects = [
   {
-    slug: 'adumas',
-    title: 'ADUMAS',
-    category: 'Platform',
-    blurb:
-      'Gets a public complaint from the moment it is filed to the regional agency that has to act on it, and shows who is keeping up.',
-    description:
-      'A public-complaint intelligence platform for a provincial government. I built the verification-to-disposition flow that routes each complaint to the responsible regional agency (OPD), the agency performance dashboard, automated reports, role-based access on Keycloak SSO, and production alerting through a Telegram bot.',
-    tags: ['React/TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase', 'Kafka', 'Keycloak', 'Agno'],
-    icon: 'layers',
-    link: '',
-  },
-  {
     slug: 'sahara',
     title: 'SAHARA',
     category: 'Legal AI',
@@ -336,6 +395,7 @@ export const workProjects = [
       'Helps a government legal bureau draft decrees and regulations through a guided, reviewable process instead of a blank document.',
     description:
       'A legal-drafting assistant for a government legal bureau: AI review driven by versioned master prompts, a 16-step flow for decrees (SK) and an 18-step flow for governor regulations (Pergub), a home screen shaped to each role, and an internal logging app.',
+    ai: 'AI review driven by versioned master prompts, at each drafting step',
     tags: ['React/TypeScript', 'FastAPI', 'PostgreSQL', 'Agno', 'Keycloak'],
     icon: 'book',
     link: '',
@@ -348,8 +408,32 @@ export const workProjects = [
       'Lets the internal AI assistant answer questions about complaint data and hand back a finished infographic, not a table to chart by hand.',
     description:
       'An MCP server with 14 tools that gives the internal AI assistant access to complaint data and lets it produce infographics: choropleth maps, donut charts and trend lines.',
+    ai: 'Purpose-built MCP tools an assistant calls to query data and draw charts',
     tags: ['Python', 'MCP'],
     icon: 'terminal',
+    link: '',
+  },
+  {
+    slug: 'hermes-agent',
+    title: 'Hermes',
+    category: 'Agent Ops',
+    blurb:
+      'Takes routine triage off people’s desks: a self-hosted agent runs a scheduled job that dispositions incoming complaints to the responsible agency.',
+    ai: 'Self-hosted agent with read-only MCP access to internal data',
+    tags: ['Hermes Agent', 'MCP', 'Cron', 'Self-hosted'],
+    icon: 'spark',
+  },
+  {
+    slug: 'adumas',
+    title: 'ADUMAS',
+    category: 'Platform',
+    blurb:
+      'Gets a public complaint from the moment it is filed to the regional agency that has to act on it, and shows who is keeping up.',
+    description:
+      'A public-complaint intelligence platform for a provincial government. I built the verification-to-disposition flow that routes each complaint to the responsible regional agency (OPD), the agency performance dashboard, automated reports, role-based access on Keycloak SSO, and production alerting through a Telegram bot.',
+    ai: 'The platform the Hermes agent routes incoming complaints on',
+    tags: ['React/TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase', 'Kafka', 'Keycloak', 'Agno'],
+    icon: 'layers',
     link: '',
   },
   {
@@ -360,18 +444,10 @@ export const workProjects = [
       'Replaces a one-off legacy ERP dashboard with a single multi-tenant template that each regency government gets its own instance of.',
     description:
       'A multi-tenant government dashboard template migrated from a legacy ERP dashboard, with Mapbox maps and an embedded AI assistant, now used by several regency governments.',
+    ai: 'An AI assistant embedded in every tenant’s dashboard',
     tags: ['React/TypeScript', 'FastAPI', 'Mapbox', 'ECharts'],
     icon: 'grid',
     link: '',
-  },
-  {
-    slug: 'hermes-agent',
-    title: 'Hermes',
-    category: 'Agent Ops',
-    blurb:
-      'Takes routine triage off people’s desks: a self-hosted agent runs a cron job every 10 minutes that dispositions incoming complaints automatically.',
-    tags: ['Hermes Agent', 'MCP', 'Cron', 'Self-hosted'],
-    icon: 'spark',
   },
   {
     slug: 'sso-onboarding',
@@ -381,6 +457,7 @@ export const workProjects = [
       'Moves many separate government apps onto one shared sign-in, so login pages, roles and entitlements stop being reinvented per app.',
     description:
       'Onboarding many government applications onto a shared Keycloak/OIDC single sign-on, standardising the login page, the role model and entitlements across them.',
+    ai: 'The identity layer: one Keycloak sign-in instead of one login per app',
     tags: ['Keycloak', 'OpenID Connect', 'RBAC', 'SSO'],
     icon: 'shield',
     link: '',

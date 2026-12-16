@@ -9,6 +9,9 @@ import {
   stats,
   socials,
   profile,
+  heroStats,
+  headlinePillars,
+  heroProof,
 } from './profile'
 import caseStudies from './caseStudies'
 import dashboards from './dashboards'
@@ -276,5 +279,70 @@ describe('the rest of the CV content', () => {
         expect(s.level, `${s.name} level`).toBeLessThanOrEqual(100)
       })
     })
+  })
+})
+
+/* The hero mirrors the LinkedIn headline and links every claim to proof.
+   A pillar or proof row pointing at a renamed slug would quietly open an
+   empty project page, so these follow the slugs. */
+describe('hero', () => {
+  const slugs = new Set(allProjects.map((p) => p.slug))
+  const slugOf = (to) => to.match(/^\/project\/([a-z0-9-]+)$/)?.[1]
+
+  it('keeps the headline word for word with LinkedIn', () => {
+    expect(profile.headline).toBe(
+      'AI Engineer | LLM Apps, RAG & AI Agents (MCP) | Building AI for Public-Sector Systems | Python · FastAPI',
+    )
+  })
+
+  it('links every headline pillar to a real project or section', () => {
+    headlinePillars.forEach((p) => {
+      if (p.scrollTo) {
+        expect(['work', 'projects', 'about'], `${p.label} scrolls nowhere`).toContain(p.scrollTo)
+      } else {
+        expect(slugs.has(slugOf(p.to)), `${p.label} links to ${p.to}`).toBe(true)
+      }
+    })
+  })
+
+  it('opens a real case study from every proof row', () => {
+    expect(heroProof.length).toBeGreaterThan(0)
+    heroProof.forEach((row) => {
+      expect(slugs.has(slugOf(row.to)), `${row.title} links to ${row.to}`).toBe(true)
+      expect(caseStudies[slugOf(row.to)], `${row.title} has no case study`).toBeTruthy()
+    })
+  })
+
+  it('shows three numeric stats', () => {
+    expect(heroStats).toHaveLength(3)
+    heroStats.forEach((s) => {
+      expect(s, 'a hero stat id matches nothing in stats').toBeTruthy()
+      expect(typeof s.value).toBe('number')
+    })
+  })
+})
+
+/* Client work carries no production figures. A regex cannot catch every
+   figure, but it can catch the shapes that slipped in before: a schedule
+   ("every 10 minutes") or a count in the card copy. */
+describe('client work copy', () => {
+  it('states an AI layer on every card', () => {
+    workProjects.forEach((w) => expect(w.ai, `${w.slug} has no AI layer line`).toBeTruthy())
+  })
+
+  it('keeps numbers out of the card copy and the client rows of the hero', () => {
+    const copy = [
+      ...workProjects.flatMap((w) => [w.blurb, w.ai]),
+      ...heroProof
+        .filter((r) => workProjects.some((w) => r.to === `/project/${w.slug}`))
+        .map((r) => r.body),
+      profile.heroSummary,
+    ]
+    copy.forEach((text) => expect(text, text).not.toMatch(/\d/))
+  })
+
+  it('never states how often a client job runs', () => {
+    const text = JSON.stringify([workProjects, Object.values(caseStudies), experiences])
+    expect(text).not.toMatch(/every \d+\s*(second|minute|hour|day)s?/i)
   })
 })

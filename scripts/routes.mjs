@@ -24,9 +24,9 @@ export function buildRoutes() {
   return [
     {
       path: '/',
-      title: `${NAME} · AI Engineer · Data Scientist · Data Analyst`,
+      title: `${NAME} · AI Engineer | LLM Apps, RAG & AI Agents (MCP)`,
       description:
-        'AI Engineer, Data Scientist & Data Analyst in Bogor, Indonesia. Muhamad Yoga Ibrahim builds edge ML models, LLM-integrated tools, dashboards, and data pipelines.',
+        'AI Engineer in Bogor, Indonesia. Muhamad Yoga Ibrahim builds LLM apps, RAG and AI agents on MCP for public-sector systems, with Python and FastAPI.',
       priority: '1.0',
     },
     /* The recruiter pages. A role brief is the link sent with an

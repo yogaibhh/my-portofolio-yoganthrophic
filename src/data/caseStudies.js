@@ -260,7 +260,7 @@ const caseStudies = {
       },
       {
         title: 'Give it a job that runs without anyone asking',
-        body: 'The clearest use so far is a cron job that runs every 10 minutes and dispositions incoming public complaints on the ADUMAS platform to the agency responsible for them, so routine routing no longer waits for someone to open a queue.',
+        body: 'The clearest use so far is a scheduled cron job that dispositions incoming public complaints on the ADUMAS platform to the agency responsible for them, so routine routing no longer waits for someone to open a queue.',
       },
     ],
     results: [
