@@ -1,6 +1,6 @@
 /* National Stability Index (NPI) — national-scale monitoring.
 
-   A React port of an internal RETS monitoring dashboard: Mapbox became
+   A React port of an internal monitoring dashboard: Mapbox became
    Leaflet with OpenStreetMap tiles, and the live API became embedded
    synthetic sample data. Every event, score and keyword below is synthetic.
 
@@ -234,7 +234,7 @@ export default function NpiDashboard() {
       <DashBar
         icon="shield"
         title="National Stability Index"
-        subtitle="RETS · national-scale monitoring · synthetic demo data"
+        subtitle="News-event stability monitoring · national scale · synthetic demo data"
       >
         <Chip icon="database" value={stats.totalNews.toLocaleString('en-US')}>
           Articles

@@ -241,7 +241,7 @@ export default function WeatherModDashboard() {
       <DashBar
         icon="cloud"
         title="Weather Modification · Cloud Seeding Ops"
-        subtitle="Jatiluhur catchment, West Java · tasking window 06:00 to 18:00 LT"
+        subtitle="Jatiluhur catchment, West Java · daytime tasking · synthetic demo data"
       >
         <Chip icon="clock">15 Jun 2026</Chip>
         <Chip icon="droplet" value={`${fleet.estRain} mm`}>

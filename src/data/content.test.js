@@ -346,3 +346,32 @@ describe('client work copy', () => {
     expect(text).not.toMatch(/every \d+\s*(second|minute|hour|day)s?/i)
   })
 })
+/* Each demo page leads with what it demonstrates and what to try. Those
+   lines are what a recruiter reads first, so they must exist, point at real
+   pages, and follow the same rules as client work. */
+describe('dashboard recruiter content', () => {
+  const slugs = new Set(allProjects.map((p) => p.slug))
+
+  it('says what every demo demonstrates and what to try in it', () => {
+    dashboards.forEach((d) => {
+      expect(d.demonstrates?.length, `${d.id} demonstrates`).toBe(3)
+      expect(d.tryThis?.length, `${d.id} tryThis`).toBeGreaterThanOrEqual(2)
+      expect(typeof d.map, `${d.id} map flag`).toBe('boolean')
+    })
+  })
+
+  it('links related case studies that exist', () => {
+    dashboards
+      .filter((d) => d.related)
+      .forEach((d) => expect(slugs.has(d.related), `${d.id} → ${d.related}`).toBe(true))
+  })
+
+  it('states no production volumes such as "480+" or "175K+"', () => {
+    dashboards.forEach((d) => {
+      const text = JSON.stringify([d.description, d.pipeline, d.demonstrates, d.tryThis])
+      /* A bare count with a plus. "M4.5+" is a magnitude, not a volume, so a
+         number glued to a letter or decimal point does not count. */
+      expect(text, d.id).not.toMatch(/(?<![\w.])\d[\d,.]*\s*[Kk]?\+/)
+    })
+  })
+})

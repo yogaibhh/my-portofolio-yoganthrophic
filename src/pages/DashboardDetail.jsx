@@ -5,6 +5,7 @@ import useDocumentHead from '../hooks/useDocumentHead'
 import dashboards from '../data/dashboards'
 import DashboardDemo from '../dashboards/registry'
 import { hasDemo } from '../dashboards/demoRegistry'
+import { allProjects } from '../data/profile'
 
 function NotFoundState() {
   return (
@@ -39,6 +40,7 @@ export default function DashboardDetail() {
 
   if (!dashboard) return <NotFoundState />
 
+  const related = dashboard.related ? allProjects.find((p) => p.slug === dashboard.related) : null
   const prev = dashboards[(index - 1 + dashboards.length) % dashboards.length]
   const next = dashboards[(index + 1) % dashboards.length]
 
@@ -75,6 +77,47 @@ export default function DashboardDetail() {
           </Reveal>
         </header>
 
+        {/* The ten-second read for a recruiter: what this shows, what to try */}
+        <section
+          aria-label="What this demo shows"
+          className="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2"
+        >
+          <Reveal className="card flex flex-col p-6">
+            <span className="eyebrow mb-4">What it demonstrates</span>
+            <ul className="flex flex-col gap-3">
+              {dashboard.demonstrates.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-body">
+                  <Icon name="check" size={15} className="mt-0.5 shrink-0 text-primary" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            {related && (
+              <Link
+                to={`/project/${related.slug}`}
+                className="link-underline mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-primary no-underline"
+              >
+                Related case study: {related.title}
+                <Icon name="arrowRight" size={14} />
+              </Link>
+            )}
+          </Reveal>
+
+          <Reveal delay={80} className="card flex flex-col p-6">
+            <span className="eyebrow mb-4">Try this in the demo</span>
+            <ol className="flex flex-col gap-3">
+              {dashboard.tryThis.map((step, i) => (
+                <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-body">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/12 font-mono text-[11px] font-bold text-primary">
+                    {i + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
+
         {/* Live demo */}
         {hasDemo(dashboard.id) && (
           <section className="mb-16" aria-label="Live demo">
@@ -82,7 +125,7 @@ export default function DashboardDetail() {
               <h2 className="text-2xl">Live demo</h2>
               <span className="chip text-[11px]">
                 <Icon name="spark" size={12} className="text-primary" />
-                Interactive · sample data · OpenStreetMap tiles
+                {dashboard.map ? 'Interactive · sample data · OpenStreetMap tiles' : 'Interactive · sample data'}
               </span>
             </div>
 
