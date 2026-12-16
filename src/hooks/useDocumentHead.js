@@ -10,9 +10,9 @@ import { useEffect } from 'react'
 const NAME = 'Muhamad Yoga Ibrahim'
 const SITE = 'https://yogaibhh.github.io/my-portofolio-yoganthrophic'
 const SITE_NAME = 'Muhamad Yoga Ibrahim · Portfolio'
-const DEFAULT_TITLE = 'Muhamad Yoga Ibrahim · AI Engineer · Data Scientist · Data Analyst'
+const DEFAULT_TITLE = 'Muhamad Yoga Ibrahim · AI Engineer | LLM Apps, RAG & AI Agents (MCP)'
 const DEFAULT_DESCRIPTION =
-  'AI Engineer, Data Scientist & Data Analyst in Bogor, Indonesia. Muhamad Yoga Ibrahim builds edge ML models, LLM-integrated tools, dashboards, and data pipelines.'
+  'AI Engineer in Bogor, Indonesia. Muhamad Yoga Ibrahim builds LLM apps, RAG and AI agents on MCP for public-sector systems, with Python and FastAPI.'
 
 function setMeta(selector, attr, value) {
   let el = document.head.querySelector(selector)
